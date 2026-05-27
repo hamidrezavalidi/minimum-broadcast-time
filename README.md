@@ -190,29 +190,6 @@ mbt-haugland/
     └── INSTANCES.md           Description of each benchmark family
 ```
 
-## Citing
-
-If you use this package or its algorithms, please cite the
-accompanying paper *and* the formulation paper:
-
-```bibtex
-@misc{mbt-haugland,
-  title  = {Strengthening the stable-set formulation for the
-            minimum broadcast time problem},
-  author = {Author One and Author Two and Author Three},
-  year   = {2026},
-}
-
-@article{Haugland2024,
-  author  = {Dag Haugland},
-  title   = {Tighter bounds on the minimum broadcast time},
-  journal = {Discrete Optimization},
-  volume  = {51},
-  pages   = {100822},
-  year    = {2024},
-}
-```
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
