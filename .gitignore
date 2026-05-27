@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.cache
+build/
+dist/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Solver / experiment artifacts
+*.log
+*.lp
+*.mps
+*.sol
+results_*.csv
+*.json.gz
+
+# Generated instances (regenerate via instances/generate.py)
+instances/small_world/*.txt
+instances/small_world/*.src
+instances/rgg/*.txt
+instances/rgg/*.src
+
+# Sandbox-only stragglers (empty files left over from initial generation pass)
+instances/benchmark/dB(2,*).txt
+instances/benchmark/dB(2,*).src

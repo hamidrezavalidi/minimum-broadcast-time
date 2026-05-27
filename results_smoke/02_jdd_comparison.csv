@@ -1,0 +1,4 @@
+instance,n,m,tau,ecc,log,dplus,ihtv,ihtv_lp,jdd,jdd_plus,max_classical,jdd_gap,jdd_plus_gap
+Q_3,8,12,3,3,3,3,3,3,3,3,3,0,0
+Q_4,16,32,4,4,4,4,4,4,4,4,4,0,0
+Q_5,32,80,5,5,5,5,5,5,5,5,5,0,0

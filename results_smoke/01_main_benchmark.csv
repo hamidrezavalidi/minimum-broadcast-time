@@ -1,0 +1,4 @@
+instance,n,m,tau,lb_ecc,lb_log,lb_ihtv,lb_dplus,lb_comb,lb_disj,ub_greedy,time_bounds,time_disj,time_ip,time_total,callback_calls,callback_cuts,ip_status
+Q_3,8,12,3,3,3,3,3,3,0,3,0.002,0.000,0.000,0.002,0,0,
+Q_4,16,32,4,4,4,4,4,4,0,4,0.000,0.000,0.000,0.000,0,0,
+Q_5,32,80,5,5,5,5,5,5,0,5,0.000,0.000,0.000,0.000,0,0,
