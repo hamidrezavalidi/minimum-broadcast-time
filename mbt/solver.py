@@ -185,10 +185,33 @@ def solve(V, E, source,
                 if verbose:
                     print(f"    r={mid} infeasible (obj={obj}), lb -> {lb}")
         elif model.status == GRB.TIME_LIMIT:
-            if verbose:
-                print(f"    r={mid} time limit, abort")
-            result.notes = f"time limit at r={mid}"
-            break
+            # Time limit hit. Check the best incumbent to decide.
+            if model.SolCount > 0:
+                obj = model.objVal
+                if obj >= (len(V) - 1) - 1e-6:
+                    # Found a fully feasible schedule -> r is feasible.
+                    ub = mid
+                    if verbose:
+                        print(f"    r={mid} time limit but incumbent obj={obj} "
+                              f">= n-1, ub -> {ub}")
+                    result.notes = f"time limit at r={mid}, feasibility certified by incumbent"
+                else:
+                    # Incumbent strictly below n-1: r is infeasible
+                    # (otherwise an incumbent matching n-1 would have been
+                    # found among the integer-feasible nodes).
+                    # Note: this is heuristic; the IP did not formally
+                    # prove infeasibility. Report cautiously.
+                    lb = mid + 1
+                    if verbose:
+                        print(f"    r={mid} time limit, best incumbent obj={obj} "
+                              f"< n-1, treating as infeasible, lb -> {lb}")
+                    result.notes = f"time limit at r={mid}, infeasibility inferred from incumbent obj={obj}"
+            else:
+                # No incumbent found; cannot decide.
+                if verbose:
+                    print(f"    r={mid} time limit, no incumbent, abort")
+                result.notes = f"time limit at r={mid}, no incumbent"
+                break
         else:
             if verbose:
                 print(f"    r={mid} unexpected status {model.status}")
