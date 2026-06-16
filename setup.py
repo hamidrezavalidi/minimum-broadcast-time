@@ -1,11 +1,10 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="mbt-haugland",
-    version="0.1.0",
-    description="Strengthening Haugland 2024's stable-set IP for minimum "
-                "broadcast time, with disjunctive cuts and structural theorems.",
-    author="The mbt-haugland authors",
+    name="minimum-broadcast-time",
+    version="0.2.0",
+    description="A bottom-up exact solver and strong bounds for the "
+                "minimum broadcast time problem.",
     license="MIT",
     packages=find_packages(),
     install_requires=[
@@ -13,5 +12,6 @@ setup(
         "numpy>=1.20",
         "networkx>=3.0",
     ],
+    extras_require={"cpsat": ["ortools>=9.0"]},
     python_requires=">=3.8",
 )

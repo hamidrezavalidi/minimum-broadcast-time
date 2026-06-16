@@ -36,3 +36,15 @@ instances/rgg/*.src
 # Sandbox-only stragglers (empty files left over from initial generation pass)
 instances/benchmark/dB(2,*).txt
 instances/benchmark/dB(2,*).src
+
+# Exploratory result dumps and internal scratch (keep only results_strengthened/)
+results/
+results_harder/
+results_jdd_nontree/
+results_jdd_search/
+results_large/
+results_smoke/
+results_tef/
+porta/
+COMPARISON_NOTES.md
+SEPARATION_NOTES.md

@@ -26,6 +26,8 @@ import heapq
 import gurobipy as gp
 from gurobipy import GRB
 
+from .precedence import separate_precedence
+
 
 class FacetSeparator:
     """Callable Gurobi callback that separates (13a)/(13b) facets at MIPNODE.
@@ -51,11 +53,16 @@ class FacetSeparator:
 
     def __init__(self, max_cuts_per_call=20, tol=1e-6,
                  separate_13a=True, separate_13b=True,
+                 separate_precedence=False,
                  min_node_gap=1):
         self.max_cuts_per_call = max_cuts_per_call
         self.tol = tol
         self.separate_13a = separate_13a
         self.separate_13b = separate_13b
+        # Precedence cuts are few (|N(s)|); default is to add them statically
+        # (see mbt.precedence.add_all_precedence_static). Set this True to
+        # separate them dynamically instead.
+        self.separate_precedence = separate_precedence
         self.min_node_gap = min_node_gap
         self.cuts_added = 0
         self.callback_calls = 0
@@ -219,5 +226,17 @@ class FacetSeparator:
             for viol, _, terms in sorted(top_cuts, reverse=True):
                 model.cbCut(gp.quicksum(terms) <= 1)
                 added += 1
+
+        # --- Separate first-call precedence (lifted) ---
+        # Tiny family (|N(s)| inequalities); the index is cached on the model.
+        if self.separate_precedence and added < max_cuts:
+            remaining = max_cuts - added
+            n_added = 0
+            for viol, lhs_vars, rhs_vars in separate_precedence(model, x_val, tol):
+                if n_added >= remaining:
+                    break
+                model.cbCut(gp.quicksum(lhs_vars) <= gp.quicksum(rhs_vars))
+                n_added += 1
+            added += n_added
 
         self.cuts_added += added

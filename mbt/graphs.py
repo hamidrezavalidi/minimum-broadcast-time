@@ -323,6 +323,107 @@ def random_geometric(n, r=None, seed=42):
 
 
 # ---------------------------------------------------------------------------
+# Additional interconnection-network and bottleneck families
+# ---------------------------------------------------------------------------
+
+
+def grid(rows, cols):
+    """2D mesh on ``rows*cols`` vertices (vertex ``r*cols+c``)."""
+    idx = lambda r, c: r * cols + c
+    V = list(range(rows * cols)); E = []
+    for r in range(rows):
+        for c in range(cols):
+            if c + 1 < cols:
+                E.append((idx(r, c), idx(r, c + 1)))
+            if r + 1 < rows:
+                E.append((idx(r, c), idx(r + 1, c)))
+    return V, E
+
+
+def torus(rows, cols):
+    """2D torus: ``grid`` with wrap-around in both directions."""
+    idx = lambda r, c: r * cols + c
+    V = list(range(rows * cols)); E = set()
+    for r in range(rows):
+        for c in range(cols):
+            a = idx(r, c)
+            for b in (idx(r, (c + 1) % cols), idx((r + 1) % rows, c)):
+                if a != b:
+                    E.add((min(a, b), max(a, b)))
+    return V, sorted(E)
+
+
+def butterfly(d):
+    """Wrapped butterfly ``BF(d)`` on ``d * 2^d`` vertices.
+
+    Vertex ``(level, w)`` with ``level in 0..d-1`` and ``w`` a ``d``-bit word
+    connects to ``(level+1 mod d, w)`` (straight) and ``(level+1 mod d, w XOR
+    2^level)`` (cross)."""
+    idx = {}; nid = 0
+    for lev in range(d):
+        for w in range(1 << d):
+            idx[(lev, w)] = nid; nid += 1
+    V = list(range(nid)); E = set()
+    for lev in range(d):
+        nl = (lev + 1) % d
+        for w in range(1 << d):
+            u = idx[(lev, w)]
+            for b in (idx[(nl, w)], idx[(nl, w ^ (1 << lev))]):
+                if u != b:
+                    E.add((min(u, b), max(u, b)))
+    return V, sorted(E)
+
+
+def cayley_star(k):
+    """``k``-star graph ``S_k``: vertices are the ``k!`` permutations of
+    ``1..k``; two are adjacent iff one is obtained from the other by swapping
+    the first symbol with the symbol in some other position. Degree ``k-1``."""
+    from itertools import permutations
+    perms = list(permutations(range(1, k + 1)))
+    idx = {p: i for i, p in enumerate(perms)}
+    V = list(range(len(perms))); E = set()
+    for p in perms:
+        for i in range(1, k):
+            q = list(p); q[0], q[i] = q[i], q[0]; q = tuple(q)
+            a, b = idx[p], idx[q]
+            E.add((min(a, b), max(a, b)))
+    return V, sorted(E)
+
+
+def complete_bipartite(m, n):
+    """``K_{m,n}``: parts ``0..m-1`` and ``m..m+n-1``, all cross edges."""
+    V = list(range(m + n))
+    E = [(a, m + b) for a in range(m) for b in range(n)]
+    return V, E
+
+
+def kary_tree(h, k):
+    """Complete ``k``-ary tree of height ``h``, rooted at ``0``."""
+    V = [0]; E = []; frontier = [0]; nid = 1
+    for _ in range(h):
+        nf = []
+        for u in frontier:
+            for _ in range(k):
+                V.append(nid); E.append((u, nid)); nf.append(nid); nid += 1
+        frontier = nf
+    return V, E
+
+
+def spider(arms, length):
+    """Hub ``0`` with ``arms`` disjoint paths of ``length`` edges each.
+
+    Returns ``(V, E, source)`` where ``source`` is the tip of the first arm
+    (the hard broadcast source: far from the hub, which is the bottleneck)."""
+    hub = 0; V = [hub]; E = []; nid = 1; tips = []
+    for _ in range(arms):
+        prev = hub
+        for _ in range(length):
+            V.append(nid); E.append((prev, nid)); prev = nid; nid += 1
+        tips.append(prev)
+    return V, E, tips[0]
+
+
+# ---------------------------------------------------------------------------
 # Loaders / dumpers for the external benchmark files
 # ---------------------------------------------------------------------------
 

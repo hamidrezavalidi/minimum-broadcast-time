@@ -80,8 +80,15 @@ def compute_deltas(V, E, source, A):
 # ===========================================================================
 
 
-def build_haugland_ip(V, E, source, r, integer=True, silent=True):
+def build_haugland_ip(V, E, source, r, integer=True, silent=True, arcs=None):
     """Build Haugland's stable-set IP for MBT at target round ``r``.
+
+    If ``arcs`` is given, it is used as the arc set instead of the full pruned
+    set ``build_arc_set`` (e.g. the shortest-path/forward arcs for the smaller
+    dense-graph feasibility model). Passing a restricted arc set is sound for an
+    upper-bound/feasibility check: if the restricted model is feasible at ``r``
+    then so is the full model; infeasibility of the restricted model is not a
+    certificate and must be confirmed on the full arc set.
 
     Parameters
     ----------
@@ -104,7 +111,7 @@ def build_haugland_ip(V, E, source, r, integer=True, silent=True):
     need to recompute them.
     """
     N = adjacency(V, E)
-    A = build_arc_set(V, E, source)
+    A = build_arc_set(V, E, source) if arcs is None else list(arcs)
     delta, du = compute_deltas(V, E, source, A)
 
     model = gp.Model("haugland_mbt")

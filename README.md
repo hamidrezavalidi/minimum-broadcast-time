@@ -1,195 +1,123 @@
-# mbt-haugland
+# Minimum Broadcast Time
 
-A Python implementation of Haugland (2024)'s stable-set integer
-programming formulation for the minimum broadcast time problem
-(MBT), strengthened with
+A bottom-up exact solver and strong bounds for the **Minimum Broadcast Time (MBT)**
+problem in the telephone model: given a connected graph `G = (V, E)` and a source
+`s`, find the fewest synchronous rounds needed to inform every vertex, where in each
+round every informed vertex may call at most one uninformed neighbor.
 
-* a **disjunctive cut on the source's first call** (this work),
-* Haugland's facet-defining clique inequalities **(13a)** and **(13b)**,
-  separated dynamically by a fast Gurobi callback,
-* the polynomial-time combinatorial lower bounds of Ivanova–Haugland–Tvedt
-  (IHTV) and Haugland (`d^+`), composed into the joint
-  degree–distance bound `JDD`.
+![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-The package accompanies the paper *Strengthening the stable-set
-formulation for the minimum broadcast time problem*. It reproduces
-the 24-instance benchmark and supports running on the small-world
-and random-geometric benchmarks of Haugland (2024).
+## Overview
+
+Rather than optimizing the makespan over one monolithic model, the solver works
+**from the bottom up**: it drives a lower bound upward with a cheap linear-programming
+infeasibility oracle, then asks an integer feasibility question only at the threshold.
+The first feasible horizon is the optimum.
+
+The package provides:
+
+- **A bottom-up exact solver** (`mbt/bottomup_hybrid.py`): an LP infeasibility oracle
+  that rules out low horizons with a single LP solve each (located by galloping
+  search), followed by an integer feasibility finder invoked only at the threshold.
+- **Lower bounds** (`mbt/jdd.py`, `mbt/tef.py`, `mbt/bounds.py`): combinatorial bounds,
+  a polynomial joint degree–distance bound (JDD), a time-expanded flow strengthening
+  (TEF), and the LP threshold `r*`.
+- **Upper-bound heuristics** (`mbt/heuristics_lit.py`): a graph-greedy multistart
+  schedule plus faithful re-implementations of the shortest-path-tree, maximum-matching,
+  and TreeBlock heuristics — each returning a schedule checked by a telephone-model
+  **feasibility verifier**.
+- **Baseline formulations** (`mbt/desousa.py`, `mbt/iht.py`, `mbt/haugland.py`): the
+  time-indexed, decision, and stable-set models from the literature, for head-to-head
+  comparison.
 
 ## Installation
 
 ```bash
-git clone https://github.com/<user>/mbt-haugland.git
-cd mbt-haugland
+git clone https://github.com/hamidrezavalidi/minimum-broadcast-time.git
+cd minimum-broadcast-time
 pip install -r requirements.txt
 ```
 
-You need a working Gurobi installation; an academic / restricted
-license is fine for the small benchmarks. Tested with Gurobi 13.0.2,
-Python 3.10+.
+The exact solver requires a working [Gurobi](https://www.gurobi.com) installation (a
+free academic license suffices); tested with Gurobi 11 and Python 3.8+. The upper-bound
+heuristics and the feasibility verifier are pure Python and need no solver. The optional
+CP-SAT feasibility engine requires `ortools` (`pip install ortools`).
 
-To install as a package:
-
-```bash
-pip install -e .
-```
+Install as a package with `pip install -e .`.
 
 ## Quick start
 
+Exact solve (requires Gurobi):
+
 ```python
 from mbt.graphs import hypercube
-from mbt.solver import solve
+from mbt.bottomup_hybrid import solve_hybrid
 
-V, E = hypercube(3)            # 3-dimensional hypercube
-result = solve(V, E, source=0) # source = vertex 0
-print(result.tau)              # 3
-print(result.lb_combinatorial) # 3
-print(result.callback_stats)   # dict with cut counts
+V, E = hypercube(4)            # Q_4, 16 vertices
+res = solve_hybrid(V, E, 0)    # source = vertex 0
+print(res.tau, res.proven)     # 4 True
 ```
 
-The `SolveResult` dataclass returned by `solve()` contains:
+Constructive upper bound with a feasibility check (no solver needed):
 
-| field                | meaning                                          |
-|----------------------|--------------------------------------------------|
-| `tau`                | exact minimum broadcast time τ(G, s)             |
-| `lb_ecc`             | eccentricity lower bound                         |
-| `lb_log`             | ⌈log₂(n)⌉ lower bound                            |
-| `lb_ihtv`            | Ivanova–Haugland–Tvedt 2023 lower bound          |
-| `lb_dplus`           | Haugland 2024 `d^+` lower bound                  |
-| `lb_combinatorial`   | max of the above                                 |
-| `lb_disjunctive`     | strengthened lower bound after disjunctive test  |
-| `ub_greedy`          | a greedy BFS-based upper bound                   |
-| `time_*`             | per-phase wall-clock times                       |
-| `callback_stats`     | `total_calls`, `total_cuts` from the callback    |
-| `binary_search_path` | sequence of probed `r` values                    |
-| `ip_status`          | Gurobi status of the final IP solve              |
+```python
+from mbt.graphs import grid
+from mbt.heuristics_lit import ours_ub, verify_broadcast_schedule
 
-## Reproducing the paper's benchmarks
+V, E = grid(8, 8)
+makespan, schedule = ours_ub(V, E, 0)
+ok, mk, reason = verify_broadcast_schedule(V, E, 0, schedule)
+print(makespan, ok)            # 14 True
+```
 
-Generate (or refresh) the instance files:
+## Reproducing the experiments
+
+Instances are generated deterministically:
 
 ```bash
-PYTHONPATH=. python instances/generate.py --set benchmark
-PYTHONPATH=. python instances/generate.py --set rgg
-PYTHONPATH=. python instances/generate.py --set small_world
+python instances/generate.py --set all
 ```
 
-Run the 24-instance core benchmark:
+Then run the experiment batches (each writes CSVs to `results_strengthened/`):
 
 ```bash
-python scripts/run_24_benchmark.py --output results_24.csv
+scripts\run_bottomup.bat 600    # exact solver on the interconnection, hard, and RGG suites
+scripts\run_heuristics.bat      # upper-bound heuristic comparison (pure Python)
+scripts\run_compare.bat         # baseline formulations (de Sousa, IHT, Haugland)
 ```
 
-Compare the four solver configurations side by side:
+Every reported broadcast bound is verified to correspond to a feasible telephone-model
+schedule.
 
-```bash
-python scripts/compare_methods.py            # all 24
-python scripts/compare_methods.py --limit 6  # first 6 only
-```
-
-Run Haugland's small-world benchmark (slow):
-
-```bash
-python scripts/run_small_world.py --n 1000 --output results_sw1000.csv
-python scripts/run_small_world.py --n 10000 --time-limit 3600 --output results_sw10000.csv
-```
-
-Solve a single instance from an edge-list file:
-
-```bash
-python scripts/run_one.py instances/benchmark/CCC_3.txt --verbose
-```
-
-## Algorithm
-
-The solver computes `τ(G, s)` via Haugland's binary search over the
-target broadcast round `r`. At each candidate `r`:
-
-1. **Combinatorial bounds** decide whether `r` is below the trivial
-   lower bound or above the greedy upper bound; if so, no IP solve
-   is needed.
-2. **Disjunctive test (preprocessing).** For each neighbour `v` of
-   the source, the LP `Hau(G, s, r) ∧ {x¹_{s,v} = 1}` is solved.
-   If the max over branches is below `|V| − 1`, we conclude
-   `τ > r` and skip the IP. This is the *disjunctive cut* of
-   our paper.
-3. **IP solve.** Haugland's stable-set IP is solved with Gurobi.
-   A `FacetSeparator` callback fires at every B&B node and adds
-   violated (13a)/(13b) clique inequalities.
-
-The callback is **fast**: it uses precomputed plain-`dict`
-adjacency lists, does not call NetworkX or any other graph
-library, and skips any inequality that obviously cannot be
-violated by the current LP solution.
-
-For a deeper discussion of the disjunctive cut, the JDD bound,
-the cubic-cactus polynomial-time algorithm, and the `O(w)`
-approximation on balanced pathwidth-`w` graphs, see
-[`docs/ALGORITHM.md`](docs/ALGORITHM.md) and the accompanying
-paper.
-
-## Testing
-
-```bash
-python -m unittest discover tests -v
-```
-
-The test suite covers: graph builders, BFS, combinatorial bounds,
-arc-set construction, Haugland's IP LP-vs-IP gap, facet validity,
-disjunctive cut, callback correctness, and the end-to-end solver
-on 15 instances with known `τ`.
+## Repository layout
 
 ```
-Ran 54 tests in 0.05s
-OK
+mbt/                    core library: solver, bounds, heuristics, baselines, verifier
+scripts/                runnable experiments (batch files + CLI drivers)
+instances/              deterministic benchmark generator and instance suites
+tests/                  unit tests
+docs/                   algorithm and instance notes
+results_strengthened/   precomputed result CSVs
 ```
 
-## Layout
+Run the tests with `python -m pytest tests`.
 
+## Citation
+
+If you use this code, please cite the accompanying paper:
+
+```bibtex
+@misc{mbt,
+  title  = {Solving the Minimum Broadcast Time Problem},
+  author = {<authors>},
+  year   = {2026},
+  note   = {Preprint}
+}
 ```
-mbt-haugland/
-├── README.md                 (this file)
-├── LICENSE                   (MIT)
-├── requirements.txt
-├── setup.py
-├── .gitignore
-│
-├── mbt/                      Library
-│   ├── __init__.py
-│   ├── graphs.py             Graph builders + BFS + greedy heuristic
-│   ├── bounds.py             ecc, log, IHTV, d^+ lower bounds
-│   ├── haugland.py           Haugland 2024 IP construction
-│   ├── facets.py             (13a), (13b) facet enumeration + separation
-│   ├── disjunctive.py        Disjunctive first-call cut
-│   ├── callbacks.py          Gurobi callback (fast facet separator)
-│   └── solver.py             Master solve pipeline
-│
-├── instances/                Benchmark instances
-│   ├── generate.py           Generate from code (idempotent)
-│   ├── benchmark/            24-instance core benchmark
-│   ├── small_world/          Watts–Strogatz, n ∈ {1000, 10000}
-│   └── rgg/                  Random geometric, n ∈ {400, …, 1200}
-│
-├── scripts/                  Top-level runners
-│   ├── run_one.py
-│   ├── run_24_benchmark.py
-│   ├── run_small_world.py
-│   └── compare_methods.py
-│
-├── tests/                    Unit + integration tests
-│   ├── test_graphs.py
-│   ├── test_bounds.py
-│   ├── test_haugland.py
-│   ├── test_disjunctive.py
-│   ├── test_facets.py
-│   ├── test_callbacks.py
-│   └── test_solver.py
-│
-└── docs/
-    ├── ALGORITHM.md           Algorithm / formulation details
-    └── INSTANCES.md           Description of each benchmark family
-```
+
+(Fill in the author and publication details once the paper is public.)
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Released under the [MIT License](LICENSE).

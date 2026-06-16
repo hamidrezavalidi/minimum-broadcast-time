@@ -73,6 +73,51 @@ def disjunctive_test(V, E, source, r, time_limit=30, silent=True):
     return max_val, per_branch
 
 
+def disjunctive_rules_out(V, E, source, r, time_limit=30, silent=True):
+    """Sound, fast version of the disjunctive test for screening.
+
+    Returns ``True`` iff the disjunctive test *proves* ``tau(G,s) > r`` -- i.e.
+    every first-call branch LP solves to optimality with value ``< |V|-1``.
+    Returns ``False`` as soon as a branch reaches ``|V|-1`` (cannot rule out
+    ``r``) **or** a branch is inconclusive (time limit), so the lower bound is
+    never raised on unproven evidence.
+
+    Speed: the Haugland LP relaxation is built **once** and reused across
+    branches (each branch only fixes ``x^1_{s,v}=1`` and re-optimises from the
+    warm basis), and the scan **early-terminates** at the first branch that
+    fails to be ruled out. High-degree neighbours are tried first.
+    """
+    from .graphs import adjacency
+    n = len(V)
+    thr = (n - 1) - 1e-6
+    model, x, info = build_haugland_ip(V, E, source, r, integer=False,
+                                        silent=silent)
+    model.Params.TimeLimit = time_limit
+    N = adjacency(V, E)
+    neighbors = sorted(N[source], key=lambda v: -len(N[v]))  # promising first
+    prev_key = None
+    any_branch = False
+    for v in neighbors:
+        key = (source, v, 1)
+        if key not in x:
+            continue
+        any_branch = True
+        if prev_key is not None:                # reset the previous fix
+            x[prev_key].LB = 0.0
+            x[prev_key].UB = 1.0
+        x[key].LB = 1.0
+        x[key].UB = 1.0
+        prev_key = key
+        model.update()
+        model.optimize()
+        if model.status != GRB.OPTIMAL:
+            return False     # inconclusive -> cannot soundly rule out r
+        if model.objVal >= thr:
+            return False     # branch not ruled out -> r not ruled out (stop)
+        # else: this branch is ruled out; continue to the next
+    return any_branch        # all branches proven < n-1 (and at least one exists)
+
+
 def disjunctive_lower_bound(V, E, source, lb_start=None, ub_cap=None,
                              time_limit=30, silent=True):
     """Compute the disjunctive lower bound on tau(G, source).

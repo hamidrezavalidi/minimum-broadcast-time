@@ -1,0 +1,9 @@
+name,n,m,lb,ub,tau_ours,lb_ours,ub_ours,ours_status,t_ours,tau_haug,lb_haug,ub_haug,haug_status,t_haug,tau_iht,lb_iht,ub_iht,iht_status,t_iht,tau_desousa,lb_desousa,ub_desousa,desousa_status,t_desousa,agree,DISAGREEMENT
+RGG-1000-1,1000,21789,12,16,12,12,12,optimal,46.5,12,12,12,optimal,43.1,12,12,12,optimal,27.7,,12,16,"ERROR:GurobiError(10001, 'Out of memory')",974.1,True,
+RGG-1200-1,1200,27019,13,17,13,13,13,optimal,247.1,13,13,13,optimal,162.3,13,13,13,optimal,51.6,,13,17,"ERROR:GurobiError(10001, 'Out of memory')",1143.3,True,
+RGG-400-1,400,7077,9,12,9,9,9,optimal,16.6,9,9,9,optimal,8.1,9,9,9,optimal,9.4,9,9,9,optimal,1256.9,True,
+RGG-400-2,400,7107,10,12,10,10,10,optimal,11.5,10,10,10,optimal,5.5,10,10,10,optimal,5.6,10,10,10,optimal,607.8,True,
+RGG-600-1,600,11795,10,13,10,10,10,optimal,30.9,10,10,10,optimal,28.3,10,10,10,optimal,27.6,,10,11,timelimit,1814.1,True,
+RGG-600-2,600,11827,11,14,11,11,11,optimal,34.0,11,11,11,optimal,29.7,11,11,11,optimal,24.8,,11,12,timelimit,1816.1,True,
+RGG-800-1,800,16645,11,15,11,11,11,optimal,56.1,11,11,11,optimal,20.9,11,11,11,optimal,16.1,,11,15,"ERROR:GurobiError(10001, 'Out of memory')",908.9,True,
+RGG-800-2,800,16692,12,16,12,12,12,optimal,23.3,12,12,12,optimal,19.2,12,12,12,optimal,90.7,,12,16,"ERROR:GurobiError(10001, 'Out of memory')",483.4,True,

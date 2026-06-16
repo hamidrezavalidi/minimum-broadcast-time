@@ -114,6 +114,62 @@ def build_rgg():
 
 
 # ---------------------------------------------------------------------------
+# Interconnection-network topologies (breadth)
+# ---------------------------------------------------------------------------
+
+
+def build_interconnect():
+    """Classic interconnection-network families from the broadcast literature
+    (grid, torus, wrapped butterfly, Cayley star graph, complete bipartite)."""
+    for r, c in [(6, 6), (8, 8), (10, 10), (12, 12)]:
+        V, E = graphs.grid(r, c)
+        yield (f"grid_{r}x{c}", V, E, 0)
+    for r, c in [(6, 6), (8, 8), (10, 10)]:
+        V, E = graphs.torus(r, c)
+        yield (f"torus_{r}x{c}", V, E, 0)
+    for d in [3, 4, 5]:
+        V, E = graphs.butterfly(d)
+        yield (f"butterfly_{d}", V, E, 0)
+    for k in [4, 5, 6]:
+        V, E = graphs.cayley_star(k)
+        yield (f"star_{k}", V, E, 0)
+    for m, n in [(5, 20), (10, 30), (3, 50)]:
+        V, E = graphs.complete_bipartite(m, n)
+        yield (f"Kbip_{m}_{n}", V, E, 0)
+
+
+# ---------------------------------------------------------------------------
+# Bottleneck / irregular families that exercise the IP (large bound gaps)
+# ---------------------------------------------------------------------------
+
+
+def build_hard():
+    """Families where the combinatorial bounds leave a gap, so the IP fires:
+    complete k-ary trees and spiders (our integrality-gap witnesses), larger
+    random geometric graphs, and high-rewiring Watts-Strogatz graphs."""
+    from math import sqrt, log
+    for h, k in [(5, 2), (6, 2), (7, 2), (3, 3), (4, 3), (2, 5), (3, 5), (4, 4)]:
+        V, E = graphs.kary_tree(h, k)
+        yield (f"kary_h{h}_k{k}", V, E, 0)
+    for arms, length in [(5, 4), (6, 5), (8, 4), (4, 8), (10, 4), (6, 8), (12, 5)]:
+        V, E, src = graphs.spider(arms, length)
+        yield (f"spider_{arms}x{length}", V, E, src)
+    for n, seed in [(1500, 1), (1500, 2), (2000, 1)]:
+        V, E = graphs.random_geometric(n, seed=seed)
+        r = sqrt(log(n) / n) * 1.5
+        if not graphs.is_connected(V, E, source=0):
+            r *= 1.5
+            V, E = graphs.random_geometric(n, r=r, seed=seed)
+        if graphs.is_connected(V, E, source=0):
+            yield (f"RGG-{n}-{seed}", V, E, 0)
+    for n, k, beta, trial in [(200, 4, 0.3, 1), (200, 6, 0.3, 1),
+                              (400, 4, 0.3, 1), (400, 6, 0.5, 1), (400, 4, 0.5, 2)]:
+        V, E = graphs.watts_strogatz(n, k, beta=beta, seed=trial * 100 + int(beta * 10))
+        if graphs.is_connected(V, E, source=0):
+            yield (f"WSrw_{n}_{k}_b{int(beta*100)}_t{trial}", V, E, 0)
+
+
+# ---------------------------------------------------------------------------
 # Save to disk
 # ---------------------------------------------------------------------------
 
@@ -135,7 +191,8 @@ def save_instances(generator, subdir):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--set", choices=["benchmark", "small_world", "rgg", "all"],
+    parser.add_argument("--set", choices=["benchmark", "small_world", "rgg",
+                                          "interconnect", "hard", "all"],
                         default="all")
     args = parser.parse_args()
     targets = []
@@ -145,6 +202,10 @@ def main():
         targets.append(("rgg", build_rgg))
     if args.set in ("small_world", "all"):
         targets.append(("small_world", build_small_world))
+    if args.set in ("interconnect", "all"):
+        targets.append(("interconnect", build_interconnect))
+    if args.set in ("hard", "all"):
+        targets.append(("hard", build_hard))
     for sub, gen in targets:
         saved = save_instances(gen, sub)
         print(f"Generated {len(saved)} instances in instances/{sub}/")

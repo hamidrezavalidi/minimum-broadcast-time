@@ -1,0 +1,9 @@
+name,n,m,SPT,SPT_feasible,SPT_t,MM,MM_feasible,MM_t,TreeBlock,TreeBlock_feasible,TreeBlock_t,Ours,Ours_feasible,Ours_t
+RGG-1000-1,1000,21789,46,True,0.007,17,True,0.018,46,True,0.025,16,True,2.345
+RGG-1200-1,1200,27019,44,True,0.008,18,True,0.023,44,True,0.032,16,True,2.889
+RGG-400-1,400,7077,41,True,0.002,12,True,0.005,41,True,0.008,11,True,0.665
+RGG-400-2,400,7107,17,True,0.002,12,True,0.005,17,True,0.008,11,True,0.612
+RGG-600-1,600,11795,39,True,0.003,14,True,0.009,39,True,0.013,13,True,1.196
+RGG-600-2,600,11827,29,True,0.003,15,True,0.009,29,True,0.013,13,True,1.11
+RGG-800-1,800,16645,48,True,0.004,16,True,0.013,48,True,0.018,14,True,1.707
+RGG-800-2,800,16692,28,True,0.004,16,True,0.013,28,True,0.022,15,True,1.562
