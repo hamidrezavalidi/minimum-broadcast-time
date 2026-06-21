@@ -11,7 +11,7 @@ Outputs (all written to results/):
     01_main_benchmark.csv      - Haugland IP: tau, bounds, timings, callback stats
     02_jdd_comparison.csv      - JDD/JDD+/IHTV_LP vs d+/IHTV, strict-improvement check
     03_ablation.csv            - 4-way solver config comparison (bare/+disj/+callback/full)
-    summary.txt                - human-readable summary answering the 3 referee questions
+    summary.txt                - human-readable summary of the main findings
 
 Prerequisites:
     pip install gurobipy numpy networkx

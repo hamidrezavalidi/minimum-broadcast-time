@@ -20,6 +20,11 @@ import argparse
 import csv
 import glob
 import os
+import sys
+
+# make the repo root importable when run directly (the .bat sets PYTHONPATH; this
+# covers `python scripts\run_bottomup.py ...` without it)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
 def load(txt):
@@ -47,11 +52,19 @@ def main():
     ap.add_argument("--bench-dir", required=True)
     ap.add_argument("--engine",
                     choices=["cpsat", "gurobi", "hybrid", "hybridcpsat",
-                             "binarysearch"],
+                             "binarysearch", "mw"],
                     default="cpsat")
     ap.add_argument("--time-per-round", type=float, default=60.0)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--max-n", type=int, default=None)
+    ap.add_argument("--verbose", action="store_true",
+                    help="print per-iteration M_w vs Haugland variable counts (mw engine)")
+    ap.add_argument("--finder", choices=["gurobi", "cpsat"], default="gurobi",
+                    help="Phase-2 feasibility finder for the mw engine "
+                         "(Phase-1 LP oracle is always Gurobi)")
+    ap.add_argument("--cap-indegree", type=int, default=None,
+                    help="mw+gurobi: cap each vertex's in-arcs to its k closest-to-"
+                         "source neighbours (sound: full-arc fallback if infeasible)")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
 
@@ -68,6 +81,12 @@ def main():
         from mbt.binary_search import solve_binary_search
         def solve(V, E, s):
             return solve_binary_search(V, E, s, time_per_round=args.time_per_round)
+    elif args.engine == "mw":
+        from mbt.bottomup_mw import solve_mw
+        def solve(V, E, s):
+            return solve_mw(V, E, s, time_per_round=args.time_per_round,
+                            verbose=args.verbose, finder=args.finder,
+                            workers=args.workers, cap_indegree=args.cap_indegree)
     else:  # hybrid (LP sweep) + gurobi/cpsat feasibility finder
         from mbt.bottomup_hybrid import solve_hybrid
         fe = "cpsat" if args.engine == "hybridcpsat" else "gurobi"
@@ -103,7 +122,14 @@ def main():
                          lb_bracket=res.ub_bracket[0], ub_bracket=res.ub_bracket[1],
                          status=res.status, proven=res.proven,
                          n_lp=getattr(res, "n_lp", ""), n_feas=getattr(res, "n_feas", ""),
-                         tries=res.tries, time=round(res.time, 2)))
+                         tries=res.tries, time=round(res.time, 2),
+                         finder=getattr(res, "finder", ""),
+                         is_tree=getattr(res, "is_tree", ""),
+                         mw_var_peak=getattr(res, "mw_var_peak", ""),
+                         haug_var_peak=getattr(res, "haug_var_peak", ""),
+                         mw_var_total=getattr(res, "mw_var_total", ""),
+                         haug_var_total=getattr(res, "haug_var_total", ""),
+                         var_detail=getattr(res, "var_detail", "")))
     if args.out and rows:
         os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
         with open(args.out, "w", newline="") as f:

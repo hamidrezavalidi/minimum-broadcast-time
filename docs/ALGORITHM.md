@@ -103,32 +103,41 @@ Empirically the callback runs in about 1–10 ms per call on
 
 ## The joint degree–distance lower bound (JDD)
 
-Section 6 of the paper introduces `JDD(G, s)`, an LP feasibility
-test combining Haugland's binomial-tree depth profile (the basis
-of `d^+`) and IHTV's per-vertex degree budget. The LP has
-`O(n^2)` variables and `O(n · r)` constraints. Solving via
-binary search over `k` gives a polynomial-time lower bound that
-satisfies `JDD ≥ max(d^+, IHTV)` (Theorem 6.3 of the paper).
+`JDD(G, s)` is an LP feasibility test combining Haugland's
+binomial-tree depth profile (the basis of `d^+`) and the IHT
+per-vertex degree budget. The LP has `O(n · k)` variables and
+`O(n · k + k^2)` constraints; binary search over `k` gives a
+polynomial-time lower bound that satisfies
+`JDD ≥ max(d^+, IHT_LP)`. It is implemented in `mbt/jdd.py`, with
+the stronger time-expanded flow strengthening in `mbt/tef.py`.
+On the standard benchmarks the cheaper `max(d^+, IHT_LP)` is
+usually already tight, so these LP bounds are computed only when
+the combinatorial bounds are loose.
 
-This bound is currently not implemented in this repository
-because (a) on the standard benchmarks, the easier `max(d^+, IHTV)`
-already matches `τ` whenever it is supposed to, and (b) the LP
-build is expensive enough that it should only be used when the
-combinatorial bounds are loose. We plan to add a dedicated
-`mbt/jdd.py` in a future release.
+## Solver pipeline (bottom-up)
 
-## Solver pipeline
+The solver (`mbt/bottomup_hybrid.py`, and the compact
+`mbt/bottomup_mw.py`) works **from the bottom up** rather than by
+binary search:
 
-1. **Combinatorial bounds.** `lb_combinatorial = max(eccentricity,
-   ⌈log₂ n⌉, IHTV, d^+)`. `ub_greedy = greedy_broadcast_time(...)`.
-2. **Disjunctive preprocessing.** Starting at `r = lb_combinatorial`,
-   solve the `deg(s)` branch LPs; raise `r` until
-   `max_v ν^v_LP(r) ≥ |V| − 1`. Save the final `r` as
-   `lb_disjunctive`.
-3. **Binary search.** Over `r ∈ [lb_disjunctive, ub_greedy]`,
-   solve Haugland's IP at each candidate. Use the `FacetSeparator`
-   callback to add (13a)/(13b) inequalities on the fly. Return
-   the smallest `r` at which the IP attains `|V| − 1`.
+1. **Combinatorial bounds.** `lb = max(eccentricity, ⌈log₂ n⌉,
+   d^+)` and `ub = ours_ub(...)` (constructive, feasibility-checked).
+2. **Phase 1 — LP threshold `r*`.** By galloping search from `lb`,
+   find the smallest `r` with `ν_LP(G, s, r) = |V| − 1`; every
+   smaller horizon is ruled out by a single LP solve. On sparse
+   instances the clique (13a)/(13b) and first-call precedence
+   inequalities strengthen this LP.
+3. **Phase 2 — feasibility from `r*` up.** Solve the integer
+   feasibility question at `r = r*, r*+1, …`, stopping at the first
+   feasible horizon, which equals `τ`. The compact model `M_w` is
+   objective-free and, on trees, its LP relaxation is already
+   threshold-exact (`r* = τ`, no integer solve). On dense
+   random-geometric graphs an exact in-degree cap shrinks the arc
+   set; the highly symmetric Cayley star uses a CP-SAT finder.
+
+The Phase-1 LP sweep replaces the earlier disjunctive screening
+(`mbt/disjunctive.py`, retained as legacy), supplying the same
+infeasibility certificates without per-branch overhead.
 
 ## When the disjunctive cut helps
 
@@ -139,6 +148,7 @@ symmetry — Δ-ary trees, complete bipartite graphs, hypercubes,
 shuffle-exchange — because all `deg(s)` branches yield the same
 LP value and the cut reduces to a trivial bound.
 
-The structural-theorem sections of the paper (cubic cacti
-polynomial-time, JDD bound, pathwidth `O(w)` approximation)
-address the remaining hard cases.
+For those cases the bottom-up solver instead leans on the
+strengthened LP threshold `r*` and the compact `M_w` model, which
+are exact (or threshold-exact) on trees, spiders, and the
+structured families.

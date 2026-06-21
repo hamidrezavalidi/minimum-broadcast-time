@@ -1,0 +1,17 @@
+name,n,m,lb,lp_threshold,tau,lb_bracket,ub_bracket,status,proven,n_lp,n_feas,tries,time,finder,is_tree,mw_var_peak,haug_var_peak,mw_var_total,haug_var_total,var_detail
+Kbip_10_30,40,300,6,7,7,7,7,optimal,True,2,0,2,0.08,cpsat,False,3180,3180,5790,5790,LP6:mw2610/h2610;LP7:mw3180/h3180
+Kbip_3_50,53,150,6,19,19,19,19,optimal,True,8,0,8,0.2,cpsat,False,4450,4450,22350,22350,LP6:mw1200/h1200;LP7:mw1450/h1450;LP8:mw1700/h1700;LP10:mw2200/h2200;LP14:mw3200/h3200;LP17:mw3950/h3950;LP18:mw4200/h4200;LP19:mw4450/h4450
+Kbip_5_20,25,100,5,7,7,7,7,optimal,True,3,0,3,0.03,cpsat,False,1020,1020,2520,2520,LP5:mw660/h660;LP6:mw840/h840;LP7:mw1020/h1020
+butterfly_3,24,48,5,5,5,5,5,optimal,True,1,0,1,0.01,cpsat,False,244,244,244,244,LP5:mw244/h244
+butterfly_4,64,128,7,7,7,7,7,optimal,True,1,1,2,0.09,cpsat,False,904,904,1808,1808,LP7:mw904/h904;IP7:mw904/h904
+butterfly_5,160,320,8,8,9,9,9,optimal,True,1,2,3,134.05,cpsat,False,2968,2968,7632,7632,LP8:mw2332/h2332;IP8:mw2332/h2332;IP9:mw2968/h2968
+grid_10x10,100,180,18,18,18,18,18,optimal,True,1,0,1,0.08,cpsat,False,3206,3206,3206,3206,LP18:mw3206/h3206
+grid_12x12,144,264,22,22,22,22,22,optimal,True,1,0,1,0.17,cpsat,False,5766,5766,5766,5766,LP22:mw5766/h5766
+grid_6x6,36,60,10,10,10,10,10,optimal,True,1,0,1,0.02,cpsat,False,582,582,582,582,LP10:mw582/h582
+grid_8x8,64,112,14,14,14,14,14,optimal,True,1,0,1,0.04,cpsat,False,1542,1542,1542,1542,LP14:mw1542/h1542
+star_4,24,36,5,5,5,5,5,optimal,True,1,1,2,0.03,cpsat,False,162,162,324,324,LP5:mw162/h162;IP5:mw162/h162
+star_5,120,240,8,8,8,8,8,optimal,True,1,0,1,0.04,cpsat,False,2044,2044,2044,2044,LP8:mw2044/h2044
+star_6,720,1800,10,10,10,10,10,optimal,True,1,1,2,39.37,cpsat,False,18735,18735,37470,37470,LP10:mw18735/h18735;IP10:mw18735/h18735
+torus_10x10,100,200,10,10,10,10,10,optimal,True,1,0,1,0.04,cpsat,False,1964,1964,1964,1964,LP10:mw1964/h1964
+torus_6x6,36,72,6,6,6,6,6,optimal,True,1,0,1,0.01,cpsat,False,412,412,412,412,LP6:mw412/h412
+torus_8x8,64,128,8,8,8,8,8,optimal,True,1,0,1,0.02,cpsat,False,996,996,996,996,LP8:mw996/h996

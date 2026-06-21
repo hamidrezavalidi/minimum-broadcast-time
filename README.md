@@ -20,6 +20,11 @@ The package provides:
 - **A bottom-up exact solver** (`mbt/bottomup_hybrid.py`): an LP infeasibility oracle
   that rules out low horizons with a single LP solve each (located by galloping
   search), followed by an integer feasibility finder invoked only at the threshold.
+- **A compact feasibility model** (`mbt/bottomup_mw.py`): an objective-free,
+  deadline-windowed reformulation of the decision question whose LP relaxation is
+  threshold-exact on trees (certified with no integer solve). Paired with an exact
+  in-degree cap on dense graphs (and a CP-SAT finder on the highly symmetric Cayley
+  star), it is the fastest engine on the benchmark.
 - **Lower bounds** (`mbt/jdd.py`, `mbt/tef.py`, `mbt/bounds.py`): combinatorial bounds,
   a polynomial joint degree–distance bound (JDD), a time-expanded flow strengthening
   (TEF), and the LP threshold `r*`.
@@ -83,6 +88,7 @@ Then run the experiment batches (each writes CSVs to `results_strengthened/`):
 
 ```bash
 scripts\run_bottomup.bat 600    # exact solver on the interconnection, hard, and RGG suites
+scripts\run_mw.bat 600          # compact M_w solver (in-degree cap on dense; CP-SAT on the star)
 scripts\run_heuristics.bat      # upper-bound heuristic comparison (pure Python)
 scripts\run_compare.bat         # baseline formulations (de Sousa, IHT, Haugland)
 ```
@@ -110,13 +116,11 @@ If you use this code, please cite the accompanying paper:
 ```bibtex
 @misc{mbt,
   title  = {Solving the Minimum Broadcast Time Problem},
-  author = {<authors>},
+  author = {Gumbo, Tofaranashe and Validi, Hamidreza and Hicks, Illya V.},
   year   = {2026},
   note   = {Preprint}
 }
 ```
-
-(Fill in the author and publication details once the paper is public.)
 
 ## License
 

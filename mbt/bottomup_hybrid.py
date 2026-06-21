@@ -52,11 +52,8 @@ def _lp_upper_bound(V, E, s, r, lp_time, cuts=False):
     value remains an upper bound on nu(G,s,r); the tighter relaxation can only LOWER
     it, which can only RAISE the threshold r* = min{r : value = n-1}. This lifts the
     lower bound on the loose (tree/spider) instances and certifies more instances
-    with no integer solve.
-
-    NOTE: this single-shot builder is kept for the binary-search solver. The
-    bottom-up hybrid uses ``_HorizonLP`` instead, which builds the LP once and reuses
-    it across all probed horizons (see below)."""
+    with no integer solve. Both the bottom-up hybrid and the binary-search solver
+    call this per probed horizon, building the LP at that horizon."""
     model, x, info = build_haugland_ip(V, E, s, r, integer=False, silent=True)
     if cuts:
         _add_static_cuts(model)
@@ -85,71 +82,6 @@ def _add_static_cuts(model):
         add_all_precedence_static(model)
     except Exception:
         pass
-
-
-# ===========================================================================
-# Build-once / reuse LP oracle (Phase 1).
-#
-# Key identity.  Build Haugland's LP relaxation at the *largest* horizon ``ub`` once,
-# then evaluate any horizon ``r <= ub`` by fixing every variable x_{u,v}^k with k > r
-# to zero (UB := 0). The result is *exactly* the horizon-r LP:
-#   * objective: the k>r terms are 0, so the value equals the horizon-r coverage;
-#   * (8) recv-once: the k>r terms drop, leaving the horizon-r sum <= 1;
-#   * (9) source round 1: untouched (k=1);
-#   * (10) source non-idle and (11) causality for k>r: every term is a fixed-0
-#     variable, so the row becomes 0 <= (>=0) -- trivially slack, no restriction;
-#   * static cuts for k>r: likewise collapse to a weaker copy of the horizon-r row.
-# Gurobi presolve removes the fixed-0 variables and slack rows, so a low-horizon
-# probe on the big model costs about the same as the freshly built small model --
-# while the LP *build* happens once and each probe re-solves warm from the previous
-# simplex basis. (The Phase-2 IP is built fresh per horizon instead: building it once
-# at ub regressed the hard symmetric instances -- see the Phase-2 note in solve_hybrid
-# -- and it does only a handful of solves, so the rebuild cost is negligible.)
-# ===========================================================================
-
-
-class _HorizonLP:
-    """Haugland coverage LP built ONCE at horizon ``ub`` and reused for every probe
-    by fixing the k>r variables to 0. Re-solves warm from the previous simplex basis
-    (a plain LP basis reuse -- not a MIP warm start), so the galloping/binary-search
-    sweep over horizons costs one build plus a handful of fast re-optimisations."""
-
-    def __init__(self, V, E, s, ub, lp_time, cuts):
-        self.model, self.x, _ = build_haugland_ip(V, E, s, ub, integer=False,
-                                                  silent=True)
-        if cuts:
-            _add_static_cuts(self.model)
-        self.model.Params.TimeLimit = lp_time
-        self.n1 = len(V) - 1
-        self.by_k = {}
-        for (u, v, k), var in self.x.items():
-            self.by_k.setdefault(k, []).append(var)
-        self._cur = None
-
-    def _set_horizon(self, r):
-        if self._cur == r:
-            return
-        for k, vars_ in self.by_k.items():
-            b = 1.0 if k <= r else 0.0
-            for var in vars_:
-                if var.UB != b:
-                    var.UB = b
-        self._cur = r
-
-    def nu(self, r):
-        """Valid UPPER bound on nu_LP(G,s,r): exact optimum (OPTIMAL), dual bound
-        (TIME_LIMIT), or +inf otherwise -- identical contract to _lp_upper_bound."""
-        self._set_horizon(r)
-        self.model.optimize()
-        if self.model.Status == GRB.OPTIMAL:
-            return self.model.ObjVal
-        try:
-            ob = self.model.ObjBound
-            if ob == ob:
-                return ob
-        except Exception:
-            pass
-        return float("inf")
 
 
 def solve_hybrid(V, E, s, lb=None, ub=None, feas_engine="gurobi",
@@ -192,18 +124,69 @@ def solve_hybrid(V, E, s, lb=None, ub=None, feas_engine="gurobi",
     # closes the LB gap (e.g. every spider becomes r* = tau), so one threshold gives
     # both the extra no-MIP certifications and the fast dense solves.
     lp_cuts = (2.0 * len(E) / max(n, 1)) < 8.0
+    dense = not lp_cuts
     n_lp = 0
     _lpcache = {}
-    # Build the coverage LP ONCE at the largest horizon (ub) and probe every r by
-    # fixing the k>r variables to 0 (see _HorizonLP / the build-once identity above).
-    _lp = _HorizonLP(V, E, s, ub, lp_time, cuts=lp_cuts)
+    # Each probe builds the LP at its OWN horizon rr (not at ub). On dense graphs the
+    # threshold is reached at rr = lb in a single probe, so building at the larger ub
+    # would only inflate the model for no gain; galloping on loose instances rebuilds
+    # per probe, but those horizons are small and the LP is cheap there.
 
     def _allows(rr):
         nonlocal n_lp
         if rr not in _lpcache:
             n_lp += 1
-            _lpcache[rr] = _lp.nu(rr) >= n1 - 1e-4
+            _lpcache[rr] = _lp_upper_bound(V, E, s, rr, lp_time, cuts=lp_cuts) >= n1 - 1e-4
         return _lpcache[rr]
+
+    # ---- feasibility finder F(r) (shared by the dense fast path and Phase 2) ----
+    if feas_engine == "cpsat":
+        from .bottomup_cpsat import _feasible as _feas
+        def F(rr):
+            return _feas(V, E, s, rr, time_per_round, workers)
+    else:
+        from .bottomup_gurobi import _feasible as _feasg
+        def F(rr):
+            # Lean cuts on dense: use Haugland's clique family only and drop our
+            # precedence separation, which lifts the bound on loose tree/spider
+            # instances but is pure overhead on a dense feasibility find. No warm
+            # start (a truncated heuristic incumbent misguides the MIPFocus search --
+            # it regressed both the symmetric S_6 and the dense RGG instances).
+            return _feasg(V, E, s, rr, n, time_per_round, use_cuts, threads,
+                          separate_precedence=not dense)
+
+    n_feas = 0
+    # ---- Dense fast path: probe the integer feasibility at lb, skipping the LP ---
+    # On dense graphs the combinatorial bound is tight (lb = d+ = tau), so the LP
+    # oracle would do a single solve that merely confirms r* = lb before Phase 2
+    # solves the integer model at lb anyway -- the LP is pure overhead there. Instead
+    # we probe the integer feasibility at lb directly: if feasible, tau = lb is
+    # certified in one (warm-started) integer solve, matching Haugland's lb-probe
+    # without the LP; if lb is ruled out we raise the proven lower bound and fall
+    # back to the LP oracle from lb+1. On loose (sparse) instances the LP oracle
+    # still drives the search, where it earns its keep.
+    if dense and lb < ub:
+        st0 = F(lb)
+        if st0 == "feasible":
+            n_feas = 1
+            res = Result(lb, lb, (lb, lb), "optimal", True, n_lp + n_feas,
+                         time.time() - t0)
+            res.lp_threshold = lb; res.n_lp = n_lp; res.n_feas = n_feas
+            return res
+        if st0 == "infeasible":
+            n_feas = 1                       # proved tau > lb; lower bound rises
+            lb = lb + 1
+            if lb >= ub:                     # only ub remains, and ub is feasible
+                res = Result(ub, lb, (ub, ub), "optimal", True, n_lp + n_feas,
+                             time.time() - t0)
+                res.lp_threshold = ub; res.n_lp = n_lp; res.n_feas = n_feas
+                return res
+        else:                                # undecided within the time limit
+            n_feas = 1
+            res = Result(None, lb, (lb, ub), "timelimit", False, n_lp + n_feas,
+                         time.time() - t0)
+            res.lp_threshold = lb; res.n_lp = n_lp; res.n_feas = n_feas
+            return res
 
     if _allows(lb):
         r_star = lb
@@ -229,33 +212,21 @@ def solve_hybrid(V, E, s, lb=None, ub=None, feas_engine="gurobi",
                 lo = mid + 1
 
     # ---- Phase 2: integer feasibility find from r* ----------------------------
-    if feas_engine == "cpsat":
-        # CP-SAT builds its own per-horizon model (no Gurobi model to reuse).
-        from .bottomup_cpsat import _feasible as _feas
-        def F(rr):
-            return _feas(V, E, s, rr, time_per_round, workers)
-    else:
-        # The feasibility IP is built FRESH at each probed horizon r (bottomup_gurobi
-        # ._feasible). We tried building it once at horizon ub and probing down by
-        # fixing the k>r variables -- but that REGRESSED the hard symmetric instances
-        # (the Cayley star S_6 timed out: the oversized model carries the symmetry-
-        # breaking rows generated at ub, and Gurobi's symmetry handling is slower on
-        # it). Phase 2 only ever does a handful of solves (the gap r*..tau is small,
-        # usually 0-1), so the per-horizon build cost is negligible next to the solve,
-        # and building at the exact horizon keeps the validated S_6 behaviour. (Phase 1
-        # still builds the LP once -- _HorizonLP -- where reuse is a clean win.)
-        # A density-gated shortest-path "two-phase" finder was also tried and REVERTED
-        # (it was ~1.4-1.5x slower than the full model with cuts on large dense RGG).
-        from .bottomup_gurobi import _feasible as _feasg
-        def F(rr):
-            return _feasg(V, E, s, rr, n, time_per_round, use_cuts, threads)
-
+    # The feasibility IP F(r) (defined above) is built FRESH at each probed horizon.
+    # We tried building it once at horizon ub and probing down by fixing the k>r
+    # variables -- but that REGRESSED the hard symmetric instances (the Cayley star
+    # S_6 timed out: the oversized model carries the symmetry-breaking rows generated
+    # at ub, and Gurobi's symmetry handling is slower on it). Phase 2 only ever does a
+    # handful of solves (the gap r*..tau is small, usually 0-1), so the per-horizon
+    # build cost is negligible next to the solve. A density-gated shortest-path
+    # "two-phase" finder was also tried and REVERTED (~1.4-1.5x slower than the full
+    # model with cuts on large dense RGG).
+    #
     # Phase 2 ranges only up to ub-1: ub is the length of a real schedule (best_ub),
     # hence always feasible, so it is never worth an integer solve. When r* = ub
     # (the LP threshold meets the upper bound) the loop is empty and tau = ub is
     # certified with NO integer solve at all -- as on the structured/bipartite
     # families where the bounds already coincide.
-    n_feas = 0
     lb_proven = r_star
     for rr in range(r_star, ub):
         n_feas += 1

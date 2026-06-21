@@ -4,6 +4,7 @@ Head-to-head comparison of MBT formulations (requires Gurobi):
 
   ours      Haugland's pruned-arc model + disjunctive screening + JDD + first-call
             precedence cuts + symmetry-breaking + warm start + clique cuts.
+  haugbare  Haugland's pruned-arc decision model with NO cuts at all (bare baseline).
   haugland  Haugland (2024): pruned-arc decision model + (13a)/(13b) clique cuts.
             (None of our strengthenings.)
   iht       Ivanova-Haugland-Tvedt (2023) decision model (2): full arcs, sp-based
@@ -82,6 +83,20 @@ def run_one(name, V, E, s, time_limit):
     if rh is not None and rh.tau is not None and getattr(rh, "proven", False):
         taus["haugland"] = rh.tau
 
+    # ---- Haugland (bare): pruned-arc decision model, NO cuts at all ----
+    rb, row["t_haugbare"], err = _timed(
+        lambda: solve_strengthened(V, E, s, ip_time_limit=time_limit, silent=True,
+                                   use_disjunctive=False, use_precedence=False,
+                                   use_symmetry=False, use_warm_start=False,
+                                   use_facet_callback=False))
+    row["tau_haugbare"] = (rb.tau if rb else None)
+    row["lb_haugbare"] = (getattr(rb, "lb_final", lb) if rb else lb)
+    row["ub_haugbare"] = (getattr(rb, "ub_final", ub) if rb else ub)
+    row["haugbare_status"] = (("optimal" if getattr(rb, "proven", False) else "timelimit")
+                              if rb else f"ERROR:{err}")
+    if rb is not None and rb.tau is not None and getattr(rb, "proven", False):
+        taus["haugbare"] = rb.tau
+
     # ---- IHT decision model ----
     res, row["t_iht"], err = _timed(
         lambda: solve_iht(V, E, s, lb, ub, time_limit=time_limit, silent=True))
@@ -148,7 +163,7 @@ def main():
             return f"{v}/{row.get('t_' + p)}s"
 
         print(f"  {name:16s} n={row['n']:4d} | ours {cell('ours')} | haug {cell('haug')} "
-              f"| iht {cell('iht')} | deS {cell('desousa')}{flag}", flush=True)
+              f"| bare {cell('haugbare')} | iht {cell('iht')} | deS {cell('desousa')}{flag}", flush=True)
 
     if not rows:
         print("no instances solved"); return
@@ -156,6 +171,7 @@ def main():
     cols = ["name", "n", "m", "lb", "ub",
             "tau_ours", "lb_ours", "ub_ours", "ours_status", "t_ours",
             "tau_haug", "lb_haug", "ub_haug", "haug_status", "t_haug",
+            "tau_haugbare", "lb_haugbare", "ub_haugbare", "haugbare_status", "t_haugbare",
             "tau_iht", "lb_iht", "ub_iht", "iht_status", "t_iht",
             "tau_desousa", "lb_desousa", "ub_desousa", "desousa_status", "t_desousa",
             "agree", "DISAGREEMENT"]

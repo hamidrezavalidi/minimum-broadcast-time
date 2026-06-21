@@ -41,7 +41,7 @@ def sp_arcs(V, E, s):
 
 
 def _feasible(V, E, s, r, n, time_limit, use_cuts, threads, use_symmetry=True,
-              warm_calls=None, arcs=None):
+              warm_calls=None, arcs=None, separate_precedence=True):
     """Return ('feasible'|'infeasible'|'unknown')."""
     n1 = n - 1
     model, x, info = build_haugland_ip(V, E, s, r, integer=True, silent=True, arcs=arcs)
@@ -87,7 +87,7 @@ def _feasible(V, E, s, r, n, time_limit, use_cuts, threads, use_symmetry=True,
     if use_cuts:
         from .callbacks import FacetSeparator
         cb = FacetSeparator(separate_13a=True, separate_13b=True,
-                            separate_precedence=True)
+                            separate_precedence=separate_precedence)
         model.optimize(cb)
     else:
         model.optimize()
