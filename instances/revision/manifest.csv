@@ -1,0 +1,70 @@
+name,family,params,seed,n,m,source,min_deg,max_deg,avg_deg,cut_vertices
+butterfly_6,wrapped butterfly,d=6,,384,768,0,4,4,4.0,0
+butterfly_7,wrapped butterfly,d=7,,896,1792,0,4,4,4.0,0
+H_6_200,Harary,"k=6,n=200",,200,600,0,6,6,6.0,0
+H_6_500,Harary,"k=6,n=500",,500,1500,0,6,6,6.0,0
+H_8_300,Harary,"k=8,n=300",,300,1200,0,8,8,8.0,0
+RR_200_3_s1,random regular,"n=200,d=3",1,200,300,0,3,3,3.0,0
+RR_200_3_s2,random regular,"n=200,d=3",2,200,300,0,3,3,3.0,0
+RR_400_3_s1,random regular,"n=400,d=3",1,400,600,0,3,3,3.0,0
+RR_400_3_s2,random regular,"n=400,d=3",2,400,600,0,3,3,3.0,0
+RR_800_3_s1,random regular,"n=800,d=3",1,800,1200,0,3,3,3.0,0
+RR_800_3_s2,random regular,"n=800,d=3",2,800,1200,0,3,3,3.0,0
+RR_200_4_s1,random regular,"n=200,d=4",1,200,400,0,4,4,4.0,0
+RR_200_4_s2,random regular,"n=200,d=4",2,200,400,0,4,4,4.0,0
+RR_400_4_s1,random regular,"n=400,d=4",1,400,800,0,4,4,4.0,0
+RR_400_4_s2,random regular,"n=400,d=4",2,400,800,0,4,4,4.0,0
+RR_800_4_s1,random regular,"n=800,d=4",1,800,1600,0,4,4,4.0,0
+RR_800_4_s2,random regular,"n=800,d=4",2,800,1600,0,4,4,4.0,0
+RR_200_5_s1,random regular,"n=200,d=5",1,200,500,0,5,5,5.0,0
+RR_200_5_s2,random regular,"n=200,d=5",2,200,500,0,5,5,5.0,0
+RR_400_5_s1,random regular,"n=400,d=5",1,400,1000,0,5,5,5.0,0
+RR_400_5_s2,random regular,"n=400,d=5",2,400,1000,0,5,5,5.0,0
+RR_800_5_s1,random regular,"n=800,d=5",1,800,2000,0,5,5,5.0,0
+RR_800_5_s2,random regular,"n=800,d=5",2,800,2000,0,5,5,5.0,0
+WS_600_4_b10_s1,Watts-Strogatz,"n=600,k=4,beta=0.1",1,600,1200,0,2,6,4.0,0
+WS_600_4_b30_s1,Watts-Strogatz,"n=600,k=4,beta=0.3",1,600,1200,0,2,8,4.0,0
+WS_600_6_b10_s1,Watts-Strogatz,"n=600,k=6,beta=0.1",1,600,1800,0,4,9,6.0,0
+WS_600_6_b30_s1,Watts-Strogatz,"n=600,k=6,beta=0.3",1,600,1800,0,3,10,6.0,0
+WS_1000_4_b10_s1,Watts-Strogatz,"n=1000,k=4,beta=0.1",1,1000,2000,0,2,6,4.0,0
+WS_1000_4_b30_s1,Watts-Strogatz,"n=1000,k=4,beta=0.3",1,1000,2000,0,2,8,4.0,0
+WS_1000_6_b10_s1,Watts-Strogatz,"n=1000,k=6,beta=0.1",1,1000,3000,0,3,8,6.0,0
+WS_1000_6_b30_s1,Watts-Strogatz,"n=1000,k=6,beta=0.3",1,1000,3000,0,3,11,6.0,0
+RGGs_300_s1,sparse geometric,"n=300,f=1.0",1,254,743,0,1,13,5.85,20
+RGGs_300_s2,sparse geometric,"n=300,f=1.0",2,278,683,0,1,9,4.91,25
+RGGs_500_s1,sparse geometric,"n=500,f=1.0",1,477,1402,0,1,12,5.88,25
+RGGs_500_s2,sparse geometric,"n=500,f=1.0",2,494,1455,0,1,13,5.89,13
+RGGs_800_s1,sparse geometric,"n=800,f=1.0",1,782,2460,0,1,14,6.29,23
+RGGs_800_s2,sparse geometric,"n=800,f=1.0",2,751,2517,0,1,17,6.7,26
+cactus_300_s1,cactus,n=300,1,301,372,0,1,11,2.47,74
+block_300_s1,block graph,n=300,1,302,590,0,1,12,3.91,98
+cactus_300_s2,cactus,n=300,2,302,379,0,1,9,2.51,90
+block_300_s2,block graph,n=300,2,300,573,0,1,16,3.82,93
+cactus_600_s1,cactus,n=600,1,600,743,0,1,11,2.48,157
+block_600_s1,block graph,n=600,1,601,1176,0,1,17,3.91,172
+cactus_600_s2,cactus,n=600,2,600,746,0,1,12,2.49,175
+block_600_s2,block graph,n=600,2,601,1190,0,1,16,3.96,174
+karysib_h5_k3,k-ary siblings (path),"h=5,k=3",,364,605,0,2,6,3.32,120
+karysib_h4_k5,k-ary siblings (path),"h=4,k=5",,781,1404,0,2,8,3.6,155
+karysib_h7_k2,k-ary siblings (path),"h=7,k=2",,255,381,0,2,4,2.99,126
+karysib_h4_k4,k-ary siblings (path),"h=4,k=4",,341,595,0,2,7,3.49,84
+karycyc_h5_k3,k-ary siblings (cycle),"h=5,k=3",,364,726,0,3,6,3.99,120
+karycyc_h4_k4,k-ary siblings (cycle),"h=4,k=4",,341,680,0,3,7,3.99,84
+karycyc_h3_k6,k-ary siblings (cycle),"h=3,k=6",,259,516,0,3,9,3.98,42
+trispider_12x5,triangle spider,"legs=12,length=5",,121,180,0,2,24,2.98,49
+trispider_20x4,triangle spider,"legs=20,length=4",,161,240,0,2,40,2.98,61
+trispider_8x10,triangle spider,"legs=8,length=10",,161,240,0,2,16,2.98,73
+baplus_300_30_s1,preferential attachment + edges,"n=300,extra=30",1,300,329,0,1,39,2.19,78
+baplus_300_30_s2,preferential attachment + edges,"n=300,extra=30",2,300,329,0,1,33,2.19,92
+baplus_600_60_s1,preferential attachment + edges,"n=600,extra=60",1,600,659,0,1,64,2.2,159
+baplus_600_60_s2,preferential attachment + edges,"n=600,extra=60",2,600,659,0,1,43,2.2,175
+gnp_500_c2.0_s1,"sparse G(n,p) giant","n=500,c=2.0",1,426,529,0,1,7,2.48,138
+gnp_500_c2.0_s2,"sparse G(n,p) giant","n=500,c=2.0",2,405,481,0,1,8,2.38,145
+gnp_800_c2.5_s1,"sparse G(n,p) giant","n=800,c=2.5",1,702,982,0,1,8,2.8,160
+gnp_800_c2.5_s2,"sparse G(n,p) giant","n=800,c=2.5",2,722,1024,0,1,9,2.84,168
+clusters_8x40_s1,bridged clusters,"clusters=8,size=40,p=0.15",1,320,946,0,1,12,5.91,20
+clusters_8x40_s2,bridged clusters,"clusters=8,size=40,p=0.15",2,320,958,0,1,15,5.99,19
+clusters_12x50_s1,bridged clusters,"clusters=12,size=50,p=0.12",1,600,1817,0,1,13,6.06,29
+clusters_12x50_s2,bridged clusters,"clusters=12,size=50,p=0.12",2,600,1783,0,1,14,5.94,32
+clusters_20x30_s1,bridged clusters,"clusters=20,size=30,p=0.2",1,600,1782,0,1,12,5.94,42
+clusters_20x30_s2,bridged clusters,"clusters=20,size=30,p=0.2",2,600,1728,0,1,12,5.76,47

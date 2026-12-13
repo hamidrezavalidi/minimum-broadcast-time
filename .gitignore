@@ -48,3 +48,6 @@ results_tef/
 porta/
 COMPARISON_NOTES.md
 SEPARATION_NOTES.md
+
+# Third-party files without a stated license (fetched by instances/import_literature.py)
+instances/literature/BT*

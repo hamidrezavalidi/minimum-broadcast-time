@@ -1,0 +1,158 @@
+name,family,origin,n,m,source,known_tau,pub_lb,pub_ub,pub_ref
+H2_17,Harary,generated (Harary construction); instance of Lima et al.,17,17,16,9,9,9,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+H3_17,Harary,generated (Harary construction); instance of Lima et al.,17,26,5,,,,
+H5_17,Harary,generated (Harary construction); instance of Lima et al.,17,43,16,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H6_17,Harary,generated (Harary construction); instance of Lima et al.,17,51,16,5,5,5,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+H7_17,Harary,generated (Harary construction); instance of Lima et al.,17,60,16,5,5,5,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+H2_30,Harary,generated (Harary construction); instance of Lima et al.,30,30,29,15,15,15,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+H3_30,Harary,generated (Harary construction); instance of Lima et al.,30,45,29,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H8_30,Harary,generated (Harary construction); instance of Lima et al.,30,120,29,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H9_30,Harary,generated (Harary construction); instance of Lima et al.,30,135,29,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H10_30,Harary,generated (Harary construction); instance of Lima et al.,30,150,29,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H2_50,Harary,generated (Harary construction); instance of Lima et al.,50,50,49,25,25,25,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+H3_50,Harary,generated (Harary construction); instance of Lima et al.,50,75,49,14,14,14,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H11_50,Harary,generated (Harary construction); instance of Lima et al.,50,275,49,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H20_50,Harary,generated (Harary construction); instance of Lima et al.,50,500,49,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H21_50,Harary,generated (Harary construction); instance of Lima et al.,50,525,49,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+H2_100,Harary,generated (Harary construction); instance of Lima et al.,100,100,99,50,50,50,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube5,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",32,80,0,5,5,5,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube6,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",64,192,0,6,6,6,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube7,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",128,448,0,7,7,7,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube8,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",256,1024,0,8,8,8,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube9,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",512,2304,0,9,9,9,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+hypercube10,hypercube,"generated; instance of Ivanova et al., source recovered from the published tables",1024,5120,0,10,10,10,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+cubeconnectedcycles3,cubeconnectedcycles,"generated; instance of Ivanova et al., source recovered from the published tables",24,36,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+cubeconnectedcycles4,cubeconnectedcycles,"generated; instance of Ivanova et al., source recovered from the published tables",64,96,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+cubeconnectedcycles5,cubeconnectedcycles,"generated; instance of Ivanova et al., source recovered from the published tables",160,240,0,11,11,11,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+cubeconnectedcycles6,cubeconnectedcycles,"generated; instance of Ivanova et al., source recovered from the published tables",384,576,0,13,13,13,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+cubeconnectedcycles7,cubeconnectedcycles,"generated; instance of Ivanova et al., source recovered from the published tables",896,1344,0,16,16,16,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn4,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",16,29,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn5,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",32,61,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn6,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",64,125,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn7,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",128,253,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn8,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",256,509,0,10,10,10,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn9,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",512,1021,0,12,12,12,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+debruijn10,debruijn,"generated; instance of Ivanova et al., source recovered from the published tables",1024,2045,0,13,13,13,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+shuffle_exchange4,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",16,21,0,7,7,7,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+shuffle_exchange5,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",32,46,0,9,9,9,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+shuffle_exchange6,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",64,93,0,11,11,11,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+shuffle_exchange7,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",128,190,0,13,13,13,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+shuffle_exchange8,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",256,381,0,15,15,15,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+shuffle_exchange9,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",512,766,0,17,17,17,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+shuffle_exchange10,shuffle exchange,"generated; instance of Ivanova et al., source recovered from the published tables",1024,1533,0,19,19,19,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+GEO_400_1220,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",400,1220,0,,,,
+GEO_400_1264,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",400,1264,110,,,,
+GEO_400_1779,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",400,1779,42,,,,
+GEO_400_1816,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",400,1816,0,,,,
+GEO_600_1027,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",600,1027,350,,,,
+GEO_600_1087,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",600,1087,421,,,,
+GEO_600_1833,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",600,1833,31,,,,
+GEO_600_1861,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",600,1861,200,,,,
+GEO_800_1034,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",800,1034,269,,,,
+GEO_800_1067,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",800,1067,28,,,,
+GEO_800_1868,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",800,1868,269,,,,
+GEO_800_1871,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",800,1871,331,,,,
+GEO_1000_1447,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1000,1447,135,,,,
+GEO_1000_1460,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1000,1460,86,,,,
+GEO_1000_2792,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1000,2792,0,,,,
+GEO_1000_2827,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1000,2827,38,,,,
+GEO_1200_1940,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1200,1940,86,,,,
+GEO_1200_1965,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1200,1965,599,,,,
+GEO_1200_3855,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1200,3855,1,,,,
+GEO_1200_4075,geometric (unit sphere),"generated by the procedure of Ivanova et al.; same n and m, source eccentricity matched; not the original graph",1200,4075,14,,,,
+SW-100-3-0d1-trial1,small world,networkrepository.com (CC BY-SA),100,100,0,61,61,61,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-100-3-0d2-trial1,small world,networkrepository.com (CC BY-SA),100,100,0,31,31,31,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-100-3-0d2-trial3,small world,networkrepository.com (CC BY-SA),100,100,0,31,31,31,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-100-4-0d1-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d1-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d1-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,10,10,10,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d2-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d2-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d2-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d3-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d3-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-4-0d3-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d1-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d1-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,10,10,10,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d1-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,12,12,12,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d2-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d2-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,9,9,9,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d2-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d3-trial1,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d3-trial2,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-5-0d3-trial3,small world,networkrepository.com (CC BY-SA),100,200,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d1-trial1,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d1-trial2,small world,networkrepository.com (CC BY-SA),100,300,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d1-trial3,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d2-trial1,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d2-trial2,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d2-trial3,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d3-trial1,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d3-trial2,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-100-6-0d3-trial3,small world,networkrepository.com (CC BY-SA),100,300,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-1000-3-0d2-trial1,small world,networkrepository.com (CC BY-SA),1000,1000,0,89,89,89,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-1000-3-0d2-trial2,small world,networkrepository.com (CC BY-SA),1000,1000,0,88,88,88,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-1000-3-0d3-trial2,small world,networkrepository.com (CC BY-SA),1000,1000,0,87,87,87,"Ivanova et al. 2025, Tables A1-A5 (bounds coincide)"
+SW-1000-4-0d1-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,15,15,15,"Haugland 2024, Table 6"
+SW-1000-4-0d1-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,16,16,16,"Haugland 2024, Table 6"
+SW-1000-4-0d1-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,16,16,16,"Haugland 2024, Table 6"
+SW-1000-4-0d2-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 7"
+SW-1000-4-0d2-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,13,13,13,"Haugland 2024, Table 7"
+SW-1000-4-0d2-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,13,13,13,"Haugland 2024, Table 6"
+SW-1000-4-0d3-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,,11,12,"Haugland 2024, Table 6"
+SW-1000-4-0d3-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-4-0d3-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,,11,12,"Haugland 2024, Table 6"
+SW-1000-5-0d1-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,16,16,16,"Haugland 2024, Table 6"
+SW-1000-5-0d1-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,16,16,16,"Haugland 2024, Table 6"
+SW-1000-5-0d1-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,14,14,14,"Haugland 2024, Table 6"
+SW-1000-5-0d2-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,13,13,13,"Haugland 2024, Table 6"
+SW-1000-5-0d2-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-5-0d2-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-5-0d3-trial1,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-5-0d3-trial2,small world,networkrepository.com (CC BY-SA),1000,2000,0,,11,12,"Haugland 2024, Table 6"
+SW-1000-5-0d3-trial3,small world,networkrepository.com (CC BY-SA),1000,2000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-6-0d1-trial1,small world,networkrepository.com (CC BY-SA),1000,3000,0,12,12,12,"Haugland 2024, Table 6"
+SW-1000-6-0d1-trial2,small world,networkrepository.com (CC BY-SA),1000,3000,0,,,,
+SW-1000-6-0d1-trial3,small world,networkrepository.com (CC BY-SA),1000,3000,0,,11,12,"Haugland 2024, Table 6"
+SW-1000-6-0d2-trial1,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Haugland 2024, Table 6"
+SW-1000-6-0d2-trial2,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Haugland 2024, Table 6"
+SW-1000-6-0d2-trial3,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Haugland 2024, Table 6"
+SW-1000-6-0d3-trial1,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-1000-6-0d3-trial2,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+SW-1000-6-0d3-trial3,small world,networkrepository.com (CC BY-SA),1000,3000,0,11,11,11,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,48,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,64,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,83,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,89,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,142,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT05_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,32,156,0,5,5,5,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,159,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,184,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,243,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,349,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,461,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT06_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,64,558,0,6,6,6,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,560,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,716,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,923,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,1313,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,1742,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT07_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,128,2140,0,7,7,7,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,1863,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,2657,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,3450,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,5168,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,6691,0,8,8,8,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT08_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,256,8307,0,8,,,
+BT09_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,6881,0,9,9,10,"Ivanova et al. 2025, Tables B1-B4 (Algorithm 1)"
+BT09_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,10304,0,9,,,
+BT09_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,13444,0,9,,,
+BT09_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,20009,0,9,,,
+BT09_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,27012,0,9,,,
+BT09_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,512,33313,0,9,,,
+BT10_RG050,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,27259,0,10,,,
+BT10_RG075,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,40222,0,10,,,
+BT10_RG100,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,53480,0,10,,,
+BT10_RG150,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,79574,0,10,,,
+BT10_RG200,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,105448,0,10,,,
+BT10_RG250,synthetic,github.com/alfredolimams/minimum-broadcast-time,1024,131643,0,10,,,

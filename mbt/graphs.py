@@ -216,11 +216,11 @@ def shuffle_exchange(k):
 
 
 def harary(k, n):
-    """Harary graph ``H_{k, n}``. We implement the standard circulant
-    construction for even ``k``: vertex ``i`` is connected to ``i +- 1, +- 2,
-    ..., +- k/2`` mod ``n``."""
-    if k % 2:
-        raise NotImplementedError("only even k supported")
+    """Harary graph ``H_{k, n}`` (Harary 1962): a k-connected graph on ``n``
+    vertices with ``ceil(k n / 2)`` edges. Vertex ``i`` is joined to
+    ``i +- 1, ..., +- floor(k/2)`` mod ``n``; for odd ``k``, ``i`` is also joined
+    to ``i + n/2`` (``n`` even), or to ``i + (n-1)/2`` for ``i = 0..(n-1)/2``
+    (``n`` odd)."""
     if n <= k:
         raise ValueError("require n > k")
     V = list(range(n))
@@ -230,6 +230,15 @@ def harary(k, n):
         for j in range(1, half + 1):
             u = (i + j) % n
             edges.add((min(i, u), max(i, u)))
+    if k % 2:
+        if n % 2 == 0:
+            for i in range(n // 2):
+                edges.add((i, i + n // 2))
+        else:
+            h = (n - 1) // 2
+            for i in range(h + 1):
+                u = (i + h) % n
+                edges.add((min(i, u), max(i, u)))
     return V, sorted(edges)
 
 

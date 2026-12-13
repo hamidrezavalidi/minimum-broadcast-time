@@ -21,6 +21,8 @@ Validated against the exact tree broadcast time; see
 scripts/compare_formulations.py.
 """
 
+import time
+
 import gurobipy as gp
 from gurobipy import GRB
 
@@ -83,8 +85,11 @@ def build_iht(V, E, source, t, silent=True):
     return model, x
 
 
-def solve_iht(V, E, source, lb, ub, time_limit=1800, silent=True):
+def solve_iht(V, E, source, lb, ub, time_limit=1800, silent=True, deadline=None):
     """Scan ``t = lb..ub``; return ``(tau, status, lb_proven, ub_proven)``.
+
+    ``deadline`` (optional, a ``time.time()`` value) caps the total wall-clock time
+    of the scan; it only shortens the per-horizon limit and changes nothing else.
 
     A horizon is declared infeasible only when ``nu(t)`` is proven below
     ``n-1`` (optimal, or dual bound below ``n-1`` under the time limit); a
@@ -94,8 +99,12 @@ def solve_iht(V, E, source, lb, ub, time_limit=1800, silent=True):
     target = (n - 1) - 1e-6
     lo = lb
     for t in range(lb, ub + 1):
+        if deadline is not None and time.time() >= deadline:
+            return None, "timelimit-undecided", lo, ub
         model, x = build_iht(V, E, source, t, silent=silent)
         model.Params.TimeLimit = time_limit
+        if deadline is not None:
+            model.Params.TimeLimit = max(0.01, min(time_limit, deadline - time.time()))
         model.optimize()
         if model.status == GRB.OPTIMAL:
             if model.objVal >= target:

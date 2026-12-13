@@ -43,11 +43,15 @@ def solve_strengthened(V, E, source,
                        disjunctive_time_limit=30,
                        silent=True,
                        verbose=False,
-                       log_file=None):
+                       log_file=None,
+                       deadline=None):
     """Compute ``tau(G, source)`` with all strengthenings. See module docstring.
 
     Returns a ``SolveResult`` (with extra fields attached: ``n_sym``,
     ``n_prec``, ``sym_orbits``, ``ub_warmstart``).
+
+    ``deadline`` (optional, a ``time.time()`` value) caps the total wall-clock time;
+    it only shortens the per-solve limit and changes nothing else.
     """
     result = SolveResult(n=len(V), m=len(E))
     t0_total = time.time()
@@ -133,6 +137,10 @@ def solve_strengthened(V, E, source,
     while lb < ub:
         mid = lb if probe_lb else (lb + ub) // 2
         probe_lb = False
+        if deadline is not None and time.time() >= deadline:
+            result.timed_out = True
+            result.notes = f"total time limit; tau in [{lb}, {ub}]"
+            break
         result.binary_search_path.append(mid)
         if verbose:
             print(f"  IP at r={mid} (lb={lb}, ub={ub})")
@@ -156,6 +164,9 @@ def solve_strengthened(V, E, source,
             model.Params.LogFile = log_file
 
         model.Params.TimeLimit = ip_time_limit
+        if deadline is not None:
+            model.Params.TimeLimit = max(0.01, min(ip_time_limit,
+                                                   deadline - time.time()))
         if sep is not None:
             model.Params.PreCrush = 1
             c0, k0 = sep.callback_calls, sep.cuts_added
