@@ -30,20 +30,24 @@ results_*.csv
 # Generated instances (regenerate via instances/generate.py)
 instances/small_world/*.txt
 instances/small_world/*.src
-instances/rgg/*.txt
-instances/rgg/*.src
 
 # Sandbox-only stragglers (empty files left over from initial generation pass)
 instances/benchmark/dB(2,*).txt
 instances/benchmark/dB(2,*).src
 
-# Exploratory result dumps and internal scratch (keep only results_strengthened/)
+# Exploratory result dumps and internal scratch
 results/
 results_harder/
 results_jdd_nontree/
 results_jdd_search/
-results_large/
 results_smoke/
+results_large/0*.csv
+results_strengthened/
+results_smoke_rev/
+results_check/
+results_pilot/
+results_pilot2/
+results_probe/
 results_tef/
 porta/
 COMPARISON_NOTES.md

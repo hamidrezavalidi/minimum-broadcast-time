@@ -1,7 +1,7 @@
 """
 Disjunctive cut on the source's first call (Haugland's formulation).
 
-For each neighbour ``v`` of the source ``s``, the *first-call branch LP at v*
+For each neighbor ``v`` of the source ``s``, the *first-call branch LP at v*
 adds the equality ``x^1_{s, v} = 1`` to Haugland's LP relaxation
 (constraints (8)-(11)) and reports its optimum ``nu^v_LP(G, s, r)``. The
 disjunctive bound on tau is
@@ -85,7 +85,7 @@ def disjunctive_rules_out(V, E, source, r, time_limit=30, silent=True):
     Speed: the Haugland LP relaxation is built **once** and reused across
     branches (each branch only fixes ``x^1_{s,v}=1`` and re-optimises from the
     warm basis), and the scan **early-terminates** at the first branch that
-    fails to be ruled out. High-degree neighbours are tried first.
+    fails to be ruled out. High-degree neighbors are tried first.
     """
     from .graphs import adjacency
     n = len(V)

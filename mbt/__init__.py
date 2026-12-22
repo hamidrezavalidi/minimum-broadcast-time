@@ -1,23 +1,28 @@
 """
-mbt-haugland: Strengthening Haugland 2024's stable-set formulation
-for the minimum broadcast time problem.
+Exact solution of the minimum broadcast time problem (telephone model).
 
-Modules
--------
-graphs       Graph builders, BFS, adjacency utilities.
-bounds       Polynomial-time lower bounds (eccentricity, log, IHTV).
-haugland     Haugland 2024 stable-set IP construction.
-facets       Facet-defining clique inequalities (13a), (13b).
-disjunctive  Disjunctive cut on the source's first call.
-callbacks    Gurobi callbacks for dynamic facet (and precedence) separation.
-precedence   Lifted first-call precedence inequalities (enumerate/separate/static).
-symmetry     Static neighbor-ordering symmetry-breaking (twin / AHU detection).
-warmstart    Greedy normal-form schedule -> Gurobi MIP start.
-solver       Master solve pipeline (binary search over r).
-strengthened Strengthened pipeline: warm start + symmetry + precedence + clique
-             cuts, with sound time-limit bound reporting.
-desousa      de Sousa et al. (2018) time-indexed optimisation model (baseline).
-iht          Ivanova-Haugland-Tvedt (2023) decision model (2) (baseline).
+Algorithm
+---------
+bottomup       bottom-up solver: bounds, LP phase, two-engine oracle
+deadlines      deadlines from cut vertices and the cut-vertex lower bound
+ub             adaptive forest heuristic and local search on broadcast trees
+bounds         eccentricity, logarithmic, degree, and distance bounds
+cliquesep      array-based separation of the clique inequalities
+symmetry       ordering inequalities for twin neighbors of the source
+graphs         graph families, input and output, breadth-first search
+
+Methods from the literature
+---------------------------
+desousa        time-indexed model of de Sousa et al. (2018)
+iht            decision model of Ivanova, Haugland, and Tvedt (2025)
+strengthened   method of Haugland (2024); uses haugland, facets, callbacks
+tba            tree-based algorithm of Harutyunyan and Shao (2006)
+heuristics_lit breadth-first tree, matching, and block heuristics; schedule checker
+
+Further modules
+---------------
+jdd            bound from degrees and distances
+precedence     first-call precedence inequalities (tested, not used)
 """
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"

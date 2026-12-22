@@ -3,7 +3,8 @@ Strengthened master solver for MBT.
 
 Same pipeline as ``mbt.solver.solve`` (combinatorial bounds -> disjunctive
 screening -> binary search over r with Haugland's IP), augmented with the
-formulation strengthenings developed in the paper:
+formulation strengthenings listed below. With
+only the clique cuts switched on, it is the baseline of Haugland (2024):
 
   * warm start    : a greedy normal-form schedule supplies the incumbent
                     (``mbt.warmstart``); also tightens the upper bound.

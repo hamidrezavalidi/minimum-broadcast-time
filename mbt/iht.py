@@ -1,7 +1,7 @@
 """
 Ivanova, Haugland & Tvedt (2023) decision-version ILP for MBT (their model (2)).
 
-For a horizon ``t``, maximise the number of informed non-source nodes ``nu(t)``;
+For a horizon ``t``, maximize the number of informed non-source nodes ``nu(t)``;
 then ``tau = min { t : nu(t) = n - 1 }`` (single source), found by scanning
 ``t = lb, lb+1, ...`` until the first ``nu(t) = n - 1``.
 
@@ -45,7 +45,7 @@ def build_iht(V, E, source, t, silent=True):
                 x[u, v, k] = model.addVar(vtype=GRB.BINARY, name=f"x[{u},{v},{k}]")
     model.update()
 
-    # (2a) maximise informed non-source nodes
+    # (2a) maximize informed non-source nodes
     model.setObjective(
         gp.quicksum(x[u, v, k] for v in V if v != source
                     for u in N[v] for k in range(sp[u] + 1, t + 1)
@@ -70,7 +70,7 @@ def build_iht(V, E, source, t, silent=True):
                 + gp.quicksum(x[u, v, k - 1] for v in N[u] if (u, v, k - 1) in x)
             model.addConstr(lhs <= rhs, name=f"caus[{u},{k}]")
 
-    # (2d) source informs at most one neighbour at t=1
+    # (2d) source informs at most one neighbor at t=1
     model.addConstr(
         gp.quicksum(x[source, v, 1] for v in N[source] if (source, v, 1) in x)
         <= 1, name="src1")

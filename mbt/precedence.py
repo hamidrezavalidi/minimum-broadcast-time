@@ -8,12 +8,12 @@ inequality is
 
 The left-hand side is the indicator that ``a`` is informed after round 1 (by
 anyone); the right-hand side is the indicator that the source spends its first
-call on a neighbour other than ``a``. The inequality is valid for the integer
-hull of Haugland's formulation (Proposition, paper Section "First-call precedence
-facets"); the source-only restriction is facet-defining for the source-scheduling
+call on a neighbor other than ``a``. The inequality is valid for the integer
+hull of Haugland's formulation (a late first call to
+``a`` means that the source called another neighbor first); the source-only restriction is facet-defining for the source-scheduling
 polytope.
 
-There are **exactly ``|N(s)|`` inequalities** (one per neighbour of the source),
+There are **exactly ``|N(s)|`` inequalities** (one per neighbor of the source),
 so the family is tiny: the default is to add them all statically. A fast
 separator is also provided for use inside a ``MIPNODE`` callback.
 
@@ -40,7 +40,7 @@ def precedence_index(source, r, N, A_set, delta):
     ----------
     source : the source vertex.
     r : target broadcast round.
-    N : adjacency dict ``vertex -> iterable of neighbours``.
+    N : adjacency dict ``vertex -> iterable of neighbors``.
     A_set : a ``set`` of arcs ``(u, v)`` in Haugland's arc set ``A``.
     delta : dict ``(u, v) -> earliest round``.
     """
@@ -50,7 +50,7 @@ def precedence_index(source, r, N, A_set, delta):
     src_nbrs = list(N[source])
     for a in src_nbrs:
         if (source, a) not in A_set:
-            continue  # guard; holds for every neighbour of the source
+            continue  # guard; holds for every neighbor of the source
         # LHS: every arc into a, at every round >= 2.
         lhs = []
         for u in N[a]:
@@ -60,7 +60,7 @@ def precedence_index(source, r, N, A_set, delta):
                     lo = 2
                 for k in range(lo, r + 1):
                     lhs.append((u, a, k))
-        # RHS: source's round-1 calls to neighbours other than a.
+        # RHS: source's round-1 calls to neighbors other than a.
         rhs = []
         for v in src_nbrs:
             if v == a:

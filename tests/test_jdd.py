@@ -49,7 +49,7 @@ class TestFeasibilityBasic(unittest.TestCase):
 
 
 class TestBroomStrictImprovement(unittest.TestCase):
-    """Theorem 4.6 (paper_v7): broom family witnesses strict improvement
+    """The broom family witnesses strict improvement
     of JDD over max(d+, IHTV_LP). Specifically:
 
       (a) For every p >= 2 and m >= 3,

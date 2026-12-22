@@ -252,14 +252,20 @@ def published():
     return out
 
 
-def write_set(folder, items):
+def write_set(folder, items, keep=()):
+    """Write the graphs and the manifest. Graphs whose name starts with a prefix in
+    ``keep`` were not converted in this call; their files and rows stay as they are."""
     out = os.path.join(HERE, folder)
     os.makedirs(out, exist_ok=True)
+    old = []
+    if os.path.exists(os.path.join(out, "manifest.csv")):
+        with open(os.path.join(out, "manifest.csv"), newline="") as f:
+            old = list(csv.DictReader(f))
     for fn in os.listdir(out):
-        if fn.endswith((".txt", ".src")) or fn == "manifest.csv":
+        if fn.endswith((".txt", ".src")) and not fn.startswith(tuple(keep)):
             os.remove(os.path.join(out, fn))
     pub = published()
-    rows, skipped = [], []
+    rows, skipped = [row for row in old if row["name"].startswith(tuple(keep))], []
     for name, family, origin, known, (n, E, s) in items:
         V = list(range(n))
         if not graphs.is_connected(V, E, source=s) or len(E) == n - 1:
@@ -274,6 +280,8 @@ def write_set(folder, items):
         rows.append({"name": name, "family": family, "origin": origin, "n": n,
                      "m": len(E), "source": s, "known_tau": known,
                      "pub_lb": lb, "pub_ub": ub, "pub_ref": ref})
+    order = {row["name"]: i for i, row in enumerate(old)}
+    rows.sort(key=lambda row: order.get(row["name"], len(order)))
     with open(os.path.join(out, "manifest.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -292,7 +300,8 @@ def main():
         items += small_world_items(args.nr, (100, 1000))
     if args.lima:
         items += synthetic_items(args.lima)
-    write_set("literature", items)
+    keep = [prefix for prefix, given in (("SW-", args.nr), ("BT", args.lima)) if not given]
+    write_set("literature", items, keep)
     if args.nr:
         write_set("literature_large", small_world_items(args.nr, (10000,)))
 

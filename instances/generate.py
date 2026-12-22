@@ -1,20 +1,18 @@
 """
-Generate (or save) all benchmark instances used in our paper.
+Generate three instance sets as plain edge lists:
 
-Three benchmark sets:
+* ``interconnect/``  grids, tori, wrapped butterflies, Cayley star graphs, and
+                     complete bipartite graphs
+* ``rgg/``           random geometric graphs in the unit square, 400 to 1,200
+                     vertices
+* ``hard/``          larger random geometric graphs, small-world graphs, and trees
+                     (k-ary trees and spiders)
 
-* ``benchmark/``        --- 24-instance benchmark of seven graph
-  families (hypercube, de-Bruijn, shuffle-exchange, Harary,
-  cube-connected cycles, Watts-Strogatz, RGG).
-* ``small_world/``     --- Watts-Strogatz instances of sizes 1000 and
-  10000, following Haugland 2024.
-* ``rgg/``              --- random geometric graphs of sizes 400, 600,
-  800, 1000, 1200, following Ivanova et al. 2023.
+Each file has a ``# n=... m=...`` header and one line ``u v`` per edge, with
+vertices ``0, ..., n - 1``. The source is in the ``.src`` file of the same name.
+The other sets come from ``generate_additional.py`` and ``import_literature.py``.
 
-Each instance is saved as a plain edge list (``# n=... m=...`` header,
-then ``u v`` on each line with vertices relabeled as integers
-``0, 1, ..., n - 1``).  The source vertex (as an integer after
-relabeling) is saved alongside as a ``.src`` file.
+Usage:  python instances/generate.py [--set rgg|interconnect|hard|all]
 """
 
 import os
@@ -30,76 +28,12 @@ from mbt import graphs
 
 
 # ---------------------------------------------------------------------------
-# Relabel any graph to integer vertices 0..n-1; keep source consistent.
-# ---------------------------------------------------------------------------
-
-
-def relabel(V, E, source):
-    label = {v: i for i, v in enumerate(V)}
-    V_new = list(range(len(V)))
-    E_new = [(label[u], label[v]) for u, v in E]
-    return V_new, E_new, label[source]
-
-
-# ---------------------------------------------------------------------------
-# 24-instance core benchmark
-# ---------------------------------------------------------------------------
-
-
-def build_24_benchmark():
-    """Yield (name, V, E, source) for the 24-instance benchmark.
-
-    Vertices are integers 0..n-1; tuple-vertex graphs (CCC) are
-    relabeled before being yielded.
-    """
-    for d in [3, 4, 5]:
-        V, E = graphs.hypercube(d)
-        yield (f"Q_{d}", V, E, 0)
-    for k in [3, 4, 5, 6]:
-        V, E = graphs.de_bruijn(k)
-        yield (f"dB(2,{k})", V, E, 0)
-    for k in [3, 4, 5]:
-        V, E = graphs.shuffle_exchange(k)
-        yield (f"SE_{k}", V, E, 0)
-    for n in [10, 16, 24, 40]:
-        V, E = graphs.harary(4, n)
-        yield (f"H_4_{n}", V, E, 0)
-    for n in [3, 4]:
-        V, E = graphs.cube_connected_cycles(n)
-        V, E, src = relabel(V, E, (0, 0))
-        yield (f"CCC_{n}", V, E, src)
-    for n, k in [(10, 4), (16, 6), (20, 4), (32, 6), (40, 4)]:
-        V, E = graphs.watts_strogatz(n, k, beta=0.0)
-        yield (f"WS_{n}_{k}", V, E, 0)
-    for n in [16, 24, 32]:
-        V, E = graphs.random_geometric(n, seed=42)
-        yield (f"RGG_{n}", V, E, 0)
-
-
-# ---------------------------------------------------------------------------
-# Haugland small-world instances
-# ---------------------------------------------------------------------------
-
-
-def build_small_world():
-    """Yield WS instances of size 1000 and 10000 following Haugland 2024."""
-    for n in [1000, 10000]:
-        for k in [4, 5, 6]:
-            for beta_idx, beta in enumerate([0.1, 0.2, 0.3], start=1):
-                for trial in [1, 2, 3]:
-                    V, E = graphs.watts_strogatz(
-                        n, k, beta=beta, seed=trial * 100 + beta_idx
-                    )
-                    yield (f"SW-{n}-{k}-{beta_idx}-trial{trial}", V, E, 0)
-
-
-# ---------------------------------------------------------------------------
-# RGG instances (subset)
+# Random geometric graphs
 # ---------------------------------------------------------------------------
 
 
 def build_rgg():
-    """Yield RGG instances at various sizes, following Ivanova et al."""
+    """Yield random geometric graphs in the unit square."""
     from math import sqrt, log
     for n, seed in [(400, 1), (400, 2), (600, 1), (600, 2),
                     (800, 1), (800, 2), (1000, 1), (1200, 1)]:
@@ -114,7 +48,7 @@ def build_rgg():
 
 
 # ---------------------------------------------------------------------------
-# Interconnection-network topologies (breadth)
+# Interconnection networks
 # ---------------------------------------------------------------------------
 
 
@@ -139,14 +73,13 @@ def build_interconnect():
 
 
 # ---------------------------------------------------------------------------
-# Bottleneck / irregular families that exercise the IP (large bound gaps)
+# Trees, larger geometric graphs, small-world graphs
 # ---------------------------------------------------------------------------
 
 
 def build_hard():
-    """Families where the combinatorial bounds leave a gap, so the IP fires:
-    complete k-ary trees and spiders (our integrality-gap witnesses), larger
-    random geometric graphs, and high-rewiring Watts-Strogatz graphs."""
+    """k-ary trees and spiders, larger random geometric graphs, and Watts-Strogatz
+    graphs with a high rewiring probability."""
     from math import sqrt, log
     for h, k in [(5, 2), (6, 2), (7, 2), (3, 3), (4, 3), (2, 5), (3, 5), (4, 4)]:
         V, E = graphs.kary_tree(h, k)
@@ -191,17 +124,12 @@ def save_instances(generator, subdir):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--set", choices=["benchmark", "small_world", "rgg",
-                                          "interconnect", "hard", "all"],
+    parser.add_argument("--set", choices=["rgg", "interconnect", "hard", "all"],
                         default="all")
     args = parser.parse_args()
     targets = []
-    if args.set in ("benchmark", "all"):
-        targets.append(("benchmark", build_24_benchmark))
     if args.set in ("rgg", "all"):
         targets.append(("rgg", build_rgg))
-    if args.set in ("small_world", "all"):
-        targets.append(("small_world", build_small_world))
     if args.set in ("interconnect", "all"):
         targets.append(("interconnect", build_interconnect))
     if args.set in ("hard", "all"):

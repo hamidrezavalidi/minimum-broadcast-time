@@ -13,7 +13,7 @@ It is Haugland's pruned-arc system specialized to the bottom-up oracle:
     where L_v is a valid lower bound on the rounds still needed to finish the part
     of the graph that depends on v. On a TREE, L_v is the exact broadcast time of
     v's subtree (Slater, O(n)), and then the LP relaxation is threshold-exact:
-    r*_LP = tau (paper, Thm tree-exactness), so trees are certified with ZERO
+    r*_LP = tau (exact on trees), so trees are certified with ZERO
     integer solves. On non-trees we set L_v = 0 (sound: 0 is always a valid lower
     bound), recovering the plain distance-windowed feasibility model.
 
@@ -247,7 +247,7 @@ def forward_arcs(V, E, s):
 
 
 def indegree_cap_arcs(V, E, s, k, arcs=None):
-    """For each vertex keep only its ``k`` incoming arcs from the neighbours closest
+    """For each vertex keep only its ``k`` incoming arcs from the neighbors closest
     to the source (smallest BFS distance, ties by index). Bounds the in-degree to
     ``k``, shrinking the dense model ~(avg-degree / k)x.
 

@@ -58,7 +58,7 @@ def greedy_schedule(V, E, source):
     for u in reversed(order):           # children before parents
         # Order children by subtree cost descending, breaking ties by ascending
         # vertex id. The tie-break makes the schedule consistent with the
-        # symmetry-breaking inequalities (which order symmetric neighbours by
+        # symmetry-breaking inequalities (which order symmetric neighbors by
         # ascending id), so Gurobi accepts the warm start.
         cs = sorted(children[u], key=lambda c: (-b[c], c))
         children[u] = cs

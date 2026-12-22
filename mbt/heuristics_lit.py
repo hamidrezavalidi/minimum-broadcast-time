@@ -203,7 +203,7 @@ def spt(V, E, s):
 
 def _hopcroft_karp(adj_left, left_nodes):
     """Maximum-cardinality matching of a bipartite graph. ``adj_left`` maps each
-    left node to its iterable of right neighbours. Returns dict ``match_right``
+    left node to its iterable of right neighbors. Returns dict ``match_right``
     (right node -> matched left node)."""
     INF = float("inf")
     match_left = {u: None for u in left_nodes}
@@ -274,7 +274,7 @@ def mm_matching(V, E, s):
     informed = {s}
     parent = {s: None}
     while len(informed) < len(Vset):
-        # bipartite cut graph: informed (left) -> uninformed neighbours (right)
+        # bipartite cut graph: informed (left) -> uninformed neighbors (right)
         adj_left = {}
         left_nodes = []
         for u in informed:

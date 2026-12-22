@@ -265,7 +265,7 @@ def cube_connected_cycles(n):
 def watts_strogatz(n, k, beta=0.0, seed=None):
     """Watts-Strogatz ring lattice ``WS_{n, k}``.
 
-    ``k`` must be even. Each vertex has ``k`` neighbours (``+- 1, ..., +- k/2``)
+    ``k`` must be even. Each vertex has ``k`` neighbors (``+- 1, ..., +- k/2``)
     in the ring. With ``beta = 0`` (default) it is a pure ring lattice.
     A nonzero ``beta`` rewires each ring edge to a random target with
     probability ``beta``.

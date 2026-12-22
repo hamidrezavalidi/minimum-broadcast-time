@@ -27,7 +27,7 @@ FIELDS = ["set", "instance", "n", "m", "ub_tba", "t_tba", "ub_tba16", "t_tba16"]
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--sets", nargs="+", default=["interconnect", "hard", "rgg",
-                                                 "revision", "literature"])
+                                                 "additional", "literature"])
     p.add_argument("--out", default=os.path.join(REPO, "results_final", "tba.csv"))
     p.add_argument("--budget", type=float, default=0, help="stop after this many s")
     args = p.parse_args()

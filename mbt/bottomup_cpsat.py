@@ -4,7 +4,7 @@ Bottom-up CP-SAT feasibility solver for single-source MBT.
 Idea
 ----
 Solve a *feasibility* question -- "can the source inform every vertex within r
-rounds?" -- not an optimisation. Start at r = lb (a valid combinatorial lower
+rounds?" -- not an optimization. Start at r = lb (a valid combinatorial lower
 bound) and increase r by 1 until the first feasible horizon. Since every r' < r
 was proven infeasible, the first feasible r is exactly tau(G,s); we report
 optimality the moment a feasible schedule is found.
@@ -27,7 +27,7 @@ Model (compact, "informed-time")
     - parent informed earlier:   x_{u,v} -> t_v >= t_u + 1
     - telephone capacity:        for each u, the informed-times of u's actual
                                  children are pairwise distinct
-                                 (u calls at most one neighbour per round),
+                                 (u calls at most one neighbor per round),
                                  modelled with AddAllDifferent over channelled
                                  sentinels.
 This model has O(n + |E|) variables -- far smaller than the O(|A|*r) arc-round

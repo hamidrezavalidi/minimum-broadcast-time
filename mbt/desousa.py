@@ -1,10 +1,10 @@
 r"""
 de Sousa et al. (2018) time-indexed ILP for the minimum broadcast time problem
-(the ``optimisation version'', minimising the makespan directly).
+(the ``optimization version'', minimising the makespan directly).
 
 Reference: A. de Sousa, F. Robledo, P. Rodriguez-Bocca, P. Romero, et al.,
 "Heuristics for the Minimum Broadcast Time", Electron. Notes Discrete Math.,
-2018 (Section 2.1). The same model is used verbatim as the optimisation model
+2018 (Section 2.1). The same model is used verbatim as the optimization model
 (1) by Ivanova, Haugland & Tvedt (2023).
 
     min z
@@ -31,7 +31,7 @@ from .graphs import adjacency, bfs_distance
 
 
 def build_desousa(V, E, source, T, lb=0, silent=True):
-    """Build the de Sousa optimisation model with horizon ``T``. Returns
+    """Build the de Sousa optimization model with horizon ``T``. Returns
     ``(model, x, z)``."""
     N = adjacency(V, E)
     h = {v: int(d) for v, d in bfs_distance(V, E, source).items()}

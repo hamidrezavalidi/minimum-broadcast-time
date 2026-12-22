@@ -14,8 +14,9 @@ REM    ablation   one switch at a time, on the instances the
 REM               reference solves in 5 s or more, 600 s limit,
 REM               seeds 0 1 2
 REM    bounds     lower and upper bounds, LP thresholds
+REM    tba        upper bounds of the tree-based algorithm
 REM
-REM  Instance sets: interconnect, hard, rgg, revision, literature
+REM  Instance sets: interconnect, hard, rgg, additional, literature
 REM  (258 graphs that are not trees). The 10,000-node graphs are
 REM  not part of the timed comparison.
 REM ============================================================
@@ -29,19 +30,23 @@ if errorlevel 1 exit /b 1
 
 echo.
 echo ########## reference (3 seeds, 3600 s) ##########
-python scripts\run_revision.py reference --time-limit 3600 --threads 8 --seeds 0 1 2 --out %OUT%
+python scripts\run_experiments.py reference --time-limit 3600 --threads 8 --seeds 0 1 2 --out %OUT%
 
 echo.
 echo ########## baselines (3600 s) ##########
-python scripts\run_revision.py baselines --time-limit 3600 --threads 8 --out %OUT%
+python scripts\run_experiments.py baselines --time-limit 3600 --threads 8 --out %OUT%
 
 echo.
 echo ########## ablation (3 seeds, 600 s) ##########
-python scripts\run_revision.py ablation --min-time 5 --skip-unsolved --time-limit 600 --threads 8 --seeds 0 1 2 --out %OUT%
+python scripts\run_experiments.py ablation --min-time 5 --skip-unsolved --time-limit 600 --threads 8 --seeds 0 1 2 --out %OUT%
 
 echo.
 echo ########## bounds ##########
-python scripts\run_revision.py bounds --time-limit 3600 --threads 8 --out %OUT%
+python scripts\run_experiments.py bounds --time-limit 3600 --threads 8 --out %OUT%
+
+echo.
+echo ########## tree-based algorithm ##########
+python scripts\run_tba.py --out %OUT%\tba.csv
 
 echo.
 echo === DONE ===  results in %OUT%\

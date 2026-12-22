@@ -1,10 +1,10 @@
 """
 Static symmetry-breaking for Haugland's MBT formulation.
 
-If two source neighbours ``a, b`` are exchanged by an automorphism of ``G`` that
+If two source neighbors ``a, b`` are exchanged by an automorphism of ``G`` that
 fixes the source, then there is an optimal solution informing ``a`` no later than
-``b`` (paper, Section "Symmetry-breaking by neighbor ordering"). We therefore add,
-for each orbit ``O = {a_1, ..., a_p}`` of mutually symmetric source neighbours and
+``b`` (rename the two vertices in the schedule). We therefore add,
+for each orbit ``O = {a_1, ..., a_p}`` of mutually symmetric source neighbors and
 each ``k = 1, ..., r``, the chained cumulative-dominance inequalities
 
     sum_{j<=k} sum_{u in N(a_i)} x^j_{u,a_i}  >=  sum_{j<=k} sum_{u in N(a_{i+1})} x^j_{u,a_{i+1}}.
@@ -12,16 +12,16 @@ each ``k = 1, ..., r``, the chained cumulative-dominance inequalities
 These are *optimality-preserving* but NOT valid, so they are added statically
 (never separated as cuts).
 
-Symmetric-neighbour detection uses only fast custom routines (no NetworkX, no
+Symmetric-neighbor detection uses only fast custom routines (no NetworkX, no
 graph-isomorphism library):
 
   * trees: rooted-subtree isomorphism via AHU canonical labelling, O(|V|);
-  * general graphs: twin classes (false twins share an open neighbourhood, true
+  * general graphs: twin classes (false twins share an open neighborhood, true
     twins a closed one), O(|V| + sum of degrees).
 
 Both conditions are *sufficient* (they exhibit an explicit automorphism), so the
 detected orbits are always genuinely symmetric. Richer symmetries (e.g. the
-neighbour orbits of a hypercube) are not detected by these routines; supply
+neighbor orbits of a hypercube) are not detected by these routines; supply
 ``orbits=`` explicitly if a full automorphism group is available.
 
 Importable without ``gurobipy`` (detection + index are pure); gurobi is imported
@@ -32,7 +32,7 @@ from collections import deque
 
 
 # ===========================================================================
-# Fast symmetric-neighbour detection (pure).
+# Fast symmetric-neighbor detection (pure).
 # ===========================================================================
 
 
@@ -83,7 +83,7 @@ def _ahu_labels(V, E, root):
 
 
 def source_neighbor_orbits(V, E, source):
-    """Return a list of orbits (each a sorted list of >= 2 source neighbours that
+    """Return a list of orbits (each a sorted list of >= 2 source neighbors that
     are mutually symmetric via an automorphism fixing ``source``)."""
     N = {v: set() for v in V}
     for u, v in E:
@@ -107,16 +107,16 @@ def source_neighbor_orbits(V, E, source):
                 orbits.append(sorted(g))
         return orbits
 
-    # General graph: twin classes among the source's neighbours.
+    # General graph: twin classes among the source's neighbors.
     used = set()
-    # false twins: identical open neighbourhood.
+    # false twins: identical open neighborhood.
     false_groups = {}
     for a in nbrs:
         false_groups.setdefault(frozenset(N[a]), []).append(a)
     for g in false_groups.values():
         if len(g) >= 2:
             orbits.append(sorted(g)); used.update(g)
-    # true twins: identical closed neighbourhood (among the not-yet-used).
+    # true twins: identical closed neighborhood (among the not-yet-used).
     true_groups = {}
     for a in nbrs:
         if a in used:
